@@ -1,0 +1,728 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAREERPILOT | Know What The Industry Expects</title>
+  <script src="https://app-companion-430619.appspot.com/static/cdn/v1/tailwindcss-play.js" data-stitch-cdn-src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397BFF',
+        'on-primary': '#080A0E',
+        'primary-container': '#002C71',
+        'on-primary-container': '#DAE2FF',
+        'secondary': '#75B7FF',
+        'on-secondary': '#080A0E',
+        'secondary-container': '#003258',
+        'on-secondary-container': '#D1E4FF',
+        'surface': '#080A0E',
+        'surface-container-low': '#10141C',
+        'surface-container': '#171D27',
+        'surface-container-high': '#1F2735',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#A4ADBA',
+        'outline': '#2C303D',
+        'outline-variant': '#1D222C',
+        'success': '#21C45D',
+        'on-success': '#080A0E',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F7BE1D',
+        'on-warning': '#080A0E',
+        'warning-container': '#3F2E00',
+        'on-warning-container': '#FFDF9A',
+        'error': '#FF5451',
+        'on-error': '#080A0E',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://app-companion-430619.appspot.com/static/cdn/fonts/v1/material-symbols-outlined.css" data-stitch-cdn-href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-enter { animation: heroFadeUp 0.6s cubic-bezier(0.2, 0, 0, 1) forwards; }
+    .hero-enter-delay-1 { opacity: 0; animation: heroFadeUp 0.6s cubic-bezier(0.2, 0, 0, 1) 0.12s forwards; }
+    .hero-enter-delay-2 { opacity: 0; animation: heroFadeUp 0.6s cubic-bezier(0.2, 0, 0, 1) 0.24s forwards; }
+    @keyframes compassSpin {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(12deg); }
+    }
+    .icon-compass-pulse { transform-box: fill-box; transform-origin: center; animation: compassSpin 6s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-enter, .hero-enter-delay-1, .hero-enter-delay-2, .icon-compass-pulse { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#home" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2C303D" stroke-width="1.5"></rect>
+          <path d="M8 20L14 7L20 20L14 16.5L8 20Z" stroke="#397BFF" stroke-width="1.75" stroke-linejoin="round" class="icon-compass-pulse"></path>
+          <circle cx="14" cy="7" r="1.5" fill="#75B7FF"></circle>
+        </svg>
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg tracking-wider text-on-surface">CAREERPILOT</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#home" class="font-body text-label-lg text-on-surface transition-colors duration-state-change hover:text-secondary">Home</a>
+        <a href="#how-it-works" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">How It Works</a>
+        <a href="#features" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">Features</a>
+        <a href="#about" class="font-body text-label-lg text-on-surface-variant transition-colors duration-state-change hover:text-on-surface">About</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../sign_in/code.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded text-on-surface-variant font-body text-label-lg transition-colors duration-state-change hover:text-on-surface hover:bg-surface-container-low">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </a>
+        <a href="../create_account/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-secondary">
+          <span data-design-text-token="label-lg">Get Started</span>
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" hidden class="md:hidden bg-surface-container-low border-t border-outline px-gutter-lg py-gutter-md">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+        <a href="#home" class="py-2 font-body text-body-md text-on-surface">Home</a>
+        <a href="#how-it-works" class="py-2 font-body text-body-md text-on-surface-variant">How It Works</a>
+        <a href="#features" class="py-2 font-body text-body-md text-on-surface-variant">Features</a>
+        <a href="#about" class="py-2 font-body text-body-md text-on-surface-variant">About</a>
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+          <a href="../sign_in/code.html" class="w-full text-center py-2.5 rounded bg-surface-container border border-outline text-on-surface font-body text-label-lg">Sign In</a>
+          <a href="../create_account/code.html" class="w-full text-center py-2.5 rounded bg-primary text-on-primary font-body text-label-lg">Get Started</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-16 md:py-24 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center min-h-[798px]" data-stitch-vh="min-h-[798px]===min-h-[78vh]">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg z-10">
+          <h1 data-design-text-token="display-xl" class="hero-enter font-headline text-display-xl-mobile md:text-display-xl text-on-surface uppercase tracking-tight text-balance">
+            KNOW WHAT THE INDUSTRY EXPECTS.
+          </h1>
+          <p data-design-text-token="body-lg" class="hero-enter-delay-1 font-body text-body-lg text-on-surface-variant max-w-xl text-pretty">
+            Compare your skills with real job requirements, identify what you&#39;re missing, and build a learning roadmap based on the career you want.
+          </p>
+          <div class="hero-enter-delay-2 flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="../create_account/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+              <span data-design-text-token="label-lg">Build My Career Profile</span>
+            </a>
+            <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface-container border border-outline text-on-surface font-body text-label-lg transition-colors duration-state-change hover:bg-surface-container-high hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-lg">Explore How It Works</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Abstract 3D Skill Network Visual -->
+        <div class="lg:col-span-5 relative flex items-center justify-center">
+          <div class="w-full max-w-[480px] aspect-square relative rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden">
+            <canvas id="hero-3d-canvas" class="w-full h-full block" aria-label="Interactive 3D visualization of connected engineering skills and industry role requirements"></canvas>
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between text-on-surface-variant pointer-events-none">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">SKILL-GRAPH ENGINE</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">LIVE TOPOLOGY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- A. Problem Section (Editorial Layout) -->
+    <section id="about" class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface uppercase text-balance">
+            YOUR TARGET ROLE HAS REQUIREMENTS. DO YOU KNOW WHERE YOU STAND?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-md">
+            Engineering students often know what courses they have completed, yet remain uncertain whether their actual skills match what hiring teams ask for in production roles.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col divide-y divide-outline">
+          <div class="pb-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+            <span data-design-text-token="mono-md" class="sm:col-span-3 font-mono text-mono-md text-secondary">01 / EXPECTATIONS</span>
+            <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Unclear industry expectations</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Job descriptions vary wildly across companies, hiding which core technical competencies are truly mandatory.</p>
+            </div>
+          </div>
+
+          <div class="py-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+            <span data-design-text-token="mono-md" class="sm:col-span-3 font-mono text-mono-md text-secondary">02 / BLIND SPOTS</span>
+            <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Invisible skill gaps</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Self-assessed familiarity with a language or tool rarely reflects the depth expected in technical interviews.</p>
+            </div>
+          </div>
+
+          <div class="pt-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+            <span data-design-text-token="mono-md" class="sm:col-span-3 font-mono text-mono-md text-secondary">03 / EXECUTION</span>
+            <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">No structured preparation strategy</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Without prioritized milestones tied to real role gaps, study hours get spent on low-impact tutorials.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B. How It Works (6-Step Connected Workflow) -->
+    <section id="how-it-works" class="border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-20 md:py-24 flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary uppercase tracking-wider">Workflow Architecture</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Six steps from coursework to role readiness</h2>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+          <li class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">STEP 01</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">explore</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Choose Your Career</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select a target engineering role such as AI/ML Engineer, Data Analyst, or Full Stack Developer.</p>
+          </li>
+
+          <li class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">STEP 02</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">checklist</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Assess Your Skills</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Log your current proficiency levels and separate self-reported skills from project-backed evidence.</p>
+          </li>
+
+          <li class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">STEP 03</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">document_scanner</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Analyze Real Job Descriptions</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Paste actual company postings to extract mandatory, preferred, and tooling requirements.</p>
+          </li>
+
+          <li class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">STEP 04</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">analytics</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Discover Your Skill Gaps</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Review transparent priority rankings based on job frequency, proficiency delta, and criticality.</p>
+          </li>
+
+          <li class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">STEP 05</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">route</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Follow Your Personalized Roadmap</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Work through monthly milestones and weekly tasks calibrated to your available study hours.</p>
+          </li>
+
+          <li class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">STEP 06</span>
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">deployed_code</span>
+            </div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Demonstrate Your Skills</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Build recommended projects, attach repositories, and export your career readiness report.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- C. Job Description Intelligence Preview -->
+    <section id="features" class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary uppercase tracking-wider">Job Description Intelligence</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Extract structured requirements from real postings</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Paste any engineering job description. CareerPilot separates mandatory technical skills from preferred tools, programming languages, experience expectations, and soft skills. Edit any extracted item before saving and comparing across companies.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Data Analyst JD Extraction</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Editable Output</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mandatory Technical Skills</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm">SQL (Advanced)</span>
+                <span class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Python</span>
+                <span class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm">Data Modeling</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Preferred Technical Skills</span>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-1 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">dbt</span>
+                <span class="px-2 py-1 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">Airflow</span>
+                <span class="px-2 py-1 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">A/B Testing</span>
+              </div>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Frameworks &amp; Tools</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">PostgreSQL, Pandas, Tableau, Git</p>
+            </div>
+
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Qualifications &amp; Soft Skills</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">B.Tech / B.E., 0 to 2 years, stakeholder communication</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Explainable Skill-Gap Analysis -->
+    <section class="border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-7 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md order-2 lg:order-1">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Skill Gap Breakdown</span>
+            <span class="px-2.5 py-1 rounded bg-error-container text-on-error-container font-label text-label-md">Gap: High</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mb-1">Skill</span>
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SQL</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mb-1">Industry Expectation</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-secondary">Advanced</span>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mb-1">Current Proficiency</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Beginner</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block mb-1">Why this skill matters</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              SQL is a high-priority skill because it appears frequently in your selected job descriptions and is listed as a mandatory requirement in several of them.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md order-1 lg:order-2">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary uppercase tracking-wider">Explainable Analysis</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Transparent priorities, never arbitrary scores</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Every priority rank is calculated from observable signals: how often a skill appears across your saved job descriptions, whether it is mandatory or preferred, and the gap between your evidenced proficiency and the role expectation.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Personalized Roadmap & F. Multi-Company Comparison -->
+    <section class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-20 md:py-24 grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+        <!-- Roadmap Preview -->
+        <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">ADAPTIVE ROADMAP</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">6 Months / 2 hrs daily</span>
+          </div>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Personalized Learning Roadmap</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Adapts dynamically to your existing knowledge, target role, preparation duration, available hours, and updated job requirements.
+          </p>
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Month 1: Query Optimization &amp; Joins</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">4 weekly tasks, 1 SQL schema project</span>
+              </div>
+              <span class="px-2 py-1 rounded bg-success-container text-on-success-container font-label text-label-sm">In Progress</span>
+            </div>
+            <div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex items-center justify-between gap-gutter-md">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block">Month 2: Python Data Pipelines</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">5 weekly tasks, ETL assignment</span>
+              </div>
+              <span class="px-2 py-1 rounded bg-surface-container-high text-on-surface-variant font-label text-label-sm">Queued</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Company Comparison Preview -->
+        <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">COMPANY MATRIX</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">Side-by-Side View</span>
+          </div>
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Multi-Company Comparison</h3>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Compare overlapping and unique skills across target companies to focus on high-leverage preparation areas first.
+          </p>
+          <div class="overflow-x-auto border border-outline-variant rounded">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-container-low border-b border-outline-variant">
+                  <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant">Skill</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant">Company A</th>
+                  <th class="px-gutter-md py-2.5 font-label text-label-sm text-on-surface-variant">Company B</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant font-body text-body-sm">
+                <tr>
+                  <td class="px-gutter-md py-2.5 text-on-surface">Python &amp; SQL</td>
+                  <td class="px-gutter-md py-2.5 text-secondary">Mandatory</td>
+                  <td class="px-gutter-md py-2.5 text-secondary">Mandatory</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-2.5 text-on-surface">PyTorch</td>
+                  <td class="px-gutter-md py-2.5 text-secondary">Mandatory</td>
+                  <td class="px-gutter-md py-2.5 text-on-surface-variant">Preferred</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-2.5 text-on-surface">Docker</td>
+                  <td class="px-gutter-md py-2.5 text-on-surface-variant">Preferred</td>
+                  <td class="px-gutter-md py-2.5 text-on-surface-variant">Not Listed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Final CTA -->
+    <section class="border-b border-outline-variant">
+      <div class="max-w-[1320px] mx-auto px-gutter-lg py-24 md:py-32 flex flex-col items-start gap-gutter-lg">
+        <h2 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface uppercase max-w-3xl text-balance">
+          STOP GUESSING. START PREPARING.
+        </h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-xl">
+          Build a career plan based on the skills employers actually ask for.
+        </p>
+        <a href="../create_account/code.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-4 rounded bg-primary text-on-primary font-body text-label-lg transition-colors duration-state-change hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span data-design-text-token="label-lg">Create Your Career Profile</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-surface-container-low">
+    <div class="max-w-[1320px] mx-auto px-gutter-lg py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-headline text-label-lg text-on-surface">CAREERPILOT</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Student Career Intelligence Platform</span>
+      </div>
+      <div class="flex items-center gap-gutter-lg font-body text-body-sm text-on-surface-variant">
+        <a href="../privacy_policy/code.html" class="hover:text-on-surface transition-colors duration-state-change">Privacy Policy</a>
+        <a href="../terms_and_conditions/code.html" class="hover:text-on-surface transition-colors duration-state-change">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const isOpen = !menu.hasAttribute('hidden');
+          if (isOpen) {
+            menu.setAttribute('hidden', '');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            menu.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+    })();
+
+    // Isolated SkillGraphCanvas component with lifecycle cleanup & reduced-motion support
+    class SkillGraphCanvas {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        this.prefersReduced = this.motionQuery.matches;
+        this.width = 480;
+        this.height = 480;
+        this.rafId = null;
+        this.rotY = 0.4;
+        this.rotX = 0.25;
+        this.targetOffsetX = 0;
+        this.targetOffsetY = 0;
+        this.nodes = [];
+        this.particles = [];
+
+        this.handleResize = this.resize.bind(this);
+        this.handlePointerMove = this.onPointerMove.bind(this);
+        this.handleMotionChange = this.onMotionChange.bind(this);
+        this.renderLoop = this.render.bind(this);
+
+        this.initGeometry();
+        this.resize();
+        this.bindEvents();
+
+        if (this.prefersReduced) {
+          this.render(0);
+        } else {
+          this.rafId = requestAnimationFrame(this.renderLoop);
+        }
+      }
+
+      initGeometry() {
+        const count = 14;
+        for (let i = 0; i < count; i++) {
+          const phi = Math.acos(1 - 2 * (i + 0.5) / count);
+          const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+          this.nodes.push({
+            x: Math.sin(phi) * Math.cos(theta),
+            y: Math.sin(phi) * Math.sin(theta),
+            z: Math.cos(phi),
+            core: i < 4
+          });
+        }
+        this.particles = Array.from({ length: 28 }, (_, i) => ({
+          x: (Math.sin(i * 12.9898) * 43758.5453) % 1,
+          y: (Math.sin(i * 78.233) * 43758.5453) % 1,
+          z: 0.3 + (i % 5) * 0.15,
+          speed: 0.0004 + (i % 4) * 0.0002
+        }));
+      }
+
+      resize() {
+        if (!this.canvas || !this.canvas.parentElement) return;
+        const rect = this.canvas.parentElement.getBoundingClientRect();
+        this.width = Math.max(280, Math.floor(rect.width));
+        this.height = Math.max(280, Math.floor(rect.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = this.width * dpr;
+        this.canvas.height = this.height * dpr;
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (this.prefersReduced) {
+          this.render(0);
+        }
+      }
+
+      onPointerMove(e) {
+        if (this.prefersReduced) return;
+        this.targetOffsetX = ((e.clientX / window.innerWidth) - 0.5) * 0.25;
+        this.targetOffsetY = ((e.clientY / window.innerHeight) - 0.5) * 0.25;
+      }
+
+      onMotionChange(e) {
+        this.prefersReduced = e.matches;
+        if (this.prefersReduced && this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+          this.render(0);
+        } else if (!this.prefersReduced && this.rafId === null) {
+          this.rafId = requestAnimationFrame(this.renderLoop);
+        }
+      }
+
+      bindEvents() {
+        window.addEventListener('resize', this.handleResize);
+        window.addEventListener('pointermove', this.handlePointerMove);
+        if (this.motionQuery.addEventListener) {
+          this.motionQuery.addEventListener('change', this.handleMotionChange);
+        }
+      }
+
+      render(time) {
+        const ctx = this.ctx;
+        const width = this.width;
+        const height = this.height;
+        ctx.clearRect(0, 0, width, height);
+        const cx = width / 2;
+        const cy = height / 2;
+        const radius = Math.min(width, height) * 0.32;
+
+        const grad = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.45);
+        grad.addColorStop(0, 'rgba(57, 123, 255, 0.18)');
+        grad.addColorStop(1, 'rgba(8, 10, 14, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        if (!this.prefersReduced) {
+          this.rotY += 0.0035;
+          this.rotX = 0.25 + this.targetOffsetY;
+        }
+        const curY = this.rotY + this.targetOffsetX;
+
+        ctx.strokeStyle = 'rgba(117, 183, 255, 0.18)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, radius * 1.18, radius * 0.42, curY * 0.5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(57, 123, 255, 0.22)';
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, radius * 1.08, radius * 0.36, -curY * 0.35 + 1.1, 0, Math.PI * 2);
+        ctx.stroke();
+
+        this.particles.forEach((p, idx) => {
+          const px = ((Math.abs(p.x) + (this.prefersReduced ? 0 : time * p.speed * 0.1)) % 1) * width;
+          const py = ((Math.abs(p.y) + (this.prefersReduced ? 0 : Math.sin(time * 0.001 + idx) * 0.02)) % 1) * height;
+          ctx.fillStyle = 'rgba(117, 183, 255, ' + (0.25 * p.z) + ')';
+          ctx.fillRect(px, py, 2, 2);
+        });
+
+        const projected = this.nodes.map(n => {
+          const x1 = n.x * Math.cos(curY) - n.z * Math.sin(curY);
+          const z1 = n.z * Math.cos(curY) + n.x * Math.sin(curY);
+          const y2 = n.y * Math.cos(this.rotX) - z1 * Math.sin(this.rotX);
+          const z2 = z1 * Math.cos(this.rotX) + n.y * Math.sin(this.rotX);
+          const scale = 2.4 / (2.4 - z2);
+          return {
+            sx: cx + x1 * radius * scale,
+            sy: cy + y2 * radius * scale,
+            z: z2,
+            core: n.core
+          };
+        });
+
+        for (let i = 0; i < projected.length; i++) {
+          for (let j = i + 1; j < projected.length; j++) {
+            const dx = projected[i].sx - projected[j].sx;
+            const dy = projected[i].sy - projected[j].sy;
+            const dist = Math.hypot(dx, dy);
+            if (dist < radius * 1.15) {
+              const alpha = Math.max(0.08, 0.38 - dist / (radius * 3));
+              ctx.strokeStyle = 'rgba(57, 123, 255, ' + alpha + ')';
+              ctx.lineWidth = 1.1;
+              ctx.beginPath();
+              ctx.moveTo(projected[i].sx, projected[i].sy);
+              ctx.lineTo(projected[j].sx, projected[j].sy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        projected.sort((a, b) => a.z - b.z).forEach(p => {
+          const r = p.core ? 4.5 : 3;
+          ctx.fillStyle = p.core ? '#75B7FF' : '#397BFF';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (!this.prefersReduced) {
+          this.rafId = requestAnimationFrame(this.renderLoop);
+        }
+      }
+
+      destroy() {
+        if (this.rafId !== null) {
+          cancelAnimationFrame(this.rafId);
+          this.rafId = null;
+        }
+        window.removeEventListener('resize', this.handleResize);
+        window.removeEventListener('pointermove', this.handlePointerMove);
+        if (this.motionQuery.removeEventListener) {
+          this.motionQuery.removeEventListener('change', this.handleMotionChange);
+        }
+      }
+    }
+
+    (function () {
+      const canvas = document.getElementById('hero-3d-canvas');
+      if (!canvas) return;
+      const graph = new SkillGraphCanvas(canvas);
+      window.addEventListener('pagehide', function () { graph.destroy(); });
+      window.addEventListener('beforeunload', function () { graph.destroy(); });
+    })();
+  </script>
+
+
+</body></html>

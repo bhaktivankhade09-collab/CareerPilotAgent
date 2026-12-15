@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Description Analyzer | CAREERPILOT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397BFF',
+        'on-primary': '#080A0E',
+        'primary-container': '#002C71',
+        'on-primary-container': '#DAE2FF',
+        'secondary': '#75B7FF',
+        'on-secondary': '#080A0E',
+        'secondary-container': '#003258',
+        'on-secondary-container': '#D1E4FF',
+        'surface': '#080A0E',
+        'surface-container-low': '#10141C',
+        'surface-container': '#171D27',
+        'surface-container-high': '#1F2735',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#A4ADBA',
+        'outline': '#2C303D',
+        'outline-variant': '#1D222C',
+        'success': '#21C45D',
+        'on-success': '#080A0E',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F7BE1D',
+        'on-warning': '#080A0E',
+        'warning-container': '#3F2E00',
+        'on-warning-container': '#FFDF9A',
+        'error': '#FF5451',
+        'on-error': '#080A0E',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 bg-surface-container-low border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../public_landing_page/code.html" class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2C303D" stroke-width="1.5"></rect>
+            <path d="M8 20L14 7L20 20L14 16.5L8 20Z" stroke="#397BFF" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-label-lg tracking-wider text-on-surface">CAREERPILOT</span>
+        </a>
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+          <a href="../my_career_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span><span>My Career Profile</span></a>
+          <a href="../job_description_analyzer/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg border border-outline"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">document_scanner</span><span>Job Description Analyzer</span></a>
+          <a href="../skill_gap_analysis/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span><span>Skill Gap Analysis</span></a>
+          <a href="../personalized_learning_roadmap/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span><span>Learning Roadmap</span></a>
+          <a href="../projects_and_evidence/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_code</span><span>Projects &amp; Evidence</span></a>
+          <a href="../multi_company_comparison/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span><span>Company Comparison</span></a>
+          <a href="../pdf_report_preview/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span><span>Reports</span></a>
+          <a href="../settings/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg shrink-0">CP</div>
+          <div class="min-w-0">
+            <p id="sidebar-name" class="font-body text-label-md text-on-surface truncate">Student Account</p>
+            <p id="sidebar-meta" class="font-body text-body-sm text-on-surface-variant truncate">Career Workspace</p>
+          </div>
+        </div>
+        <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-secondary font-body text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="drawer-toggle" type="button" aria-label="Open workspace menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface">Job Description Analyzer</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl max-w-[1200px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Stage 1: Input Form & Saved JDs -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface">1. Paste Job Description</h1>
+          <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div id="jd-error" hidden role="alert" class="p-gutter-sm rounded bg-error-container border border-error text-on-error-container font-body text-body-sm"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Company name <span class="text-error">*</span></span>
+                <input id="jd-company" type="text" placeholder="e.g., Acme Cloud Systems" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Job title <span class="text-error">*</span></span>
+                <input id="jd-title" type="text" placeholder="e.g., Junior AI/ML Engineer" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant">
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Experience level</span>
+              <select id="jd-exp" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-md text-on-surface">
+                <option selected>Entry Level / New Grad (0 to 2 years)</option>
+                <option>Internship</option>
+                <option>Mid Level (2+ years)</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface">Full job description text <span class="text-error">*</span></span>
+                <span id="jd-char-count" class="font-mono text-mono-sm text-on-surface-variant">Min 40 chars</span>
+              </div>
+              <textarea id="jd-text" rows="7" placeholder="Paste the full job description here (minimum 40 characters)..." class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-sm text-on-surface placeholder:text-on-surface-variant"></textarea>
+            </label>
+            <button id="analyze-btn" type="button" class="w-full py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary transition-colors duration-state-change disabled:opacity-50">
+              Analyze Job Description
+            </button>
+          </div>
+
+          <!-- Saved Job Descriptions -->
+          <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-on-surface">Saved Job Descriptions</h2>
+            <div id="saved-jds-list" class="flex flex-col divide-y divide-outline-variant text-body-sm">
+              <!-- Populated by script -->
+            </div>
+          </div>
+        </section>
+
+        <!-- Stage 2: Extracted & Editable Results -->
+        <section class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">2. Extracted Requirements</h2>
+            <span id="jd-edit-hint" hidden class="font-mono text-mono-sm text-secondary">Click × to remove, or add below</span>
+          </div>
+
+          <!-- Empty State Before First Analysis -->
+          <div id="jd-empty" class="bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-[360px]">
+            <div class="w-12 h-12 rounded-lg bg-surface-container-low border border-outline flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">document_scanner</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs max-w-sm">
+              <h3 class="font-title text-title-lg text-on-surface">Ready to analyze your first opportunity?</h3>
+              <p class="font-body text-body-sm text-on-surface-variant">Paste a job description to discover the skills employers are looking for.</p>
+            </div>
+            <button id="jd-empty-focus-btn" type="button" class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">
+              Analyze Job Description
+            </button>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div id="jd-skeleton" hidden class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="h-5 w-48 rounded bg-surface-container-high animate-pulse"></div>
+            <div class="flex gap-2">
+              <div class="h-8 w-20 rounded bg-surface-container-high animate-pulse"></div>
+              <div class="h-8 w-24 rounded bg-surface-container-high animate-pulse"></div>
+              <div class="h-8 w-28 rounded bg-surface-container-high animate-pulse"></div>
+            </div>
+            <div class="h-5 w-44 rounded bg-surface-container-high animate-pulse mt-2"></div>
+            <div class="h-20 w-full rounded bg-surface-container-high animate-pulse"></div>
+          </div>
+
+          <!-- Results Card -->
+          <div id="jd-results" hidden class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-label text-label-md text-on-surface">Mandatory Technical Skills</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">Extracted</span>
+              </div>
+              <div id="mandatory-tags" class="flex flex-wrap gap-2"></div>
+              <div class="mt-3 flex gap-2">
+                <input id="add-mandatory-input" type="text" placeholder="Add mandatory skill..." class="flex-1 rounded bg-surface-container-low border border-outline px-3 py-1.5 text-body-sm text-on-surface">
+                <button id="add-mandatory-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface font-label text-label-sm hover:border-secondary">Add</button>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-outline-variant">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-label text-label-md text-on-surface">Preferred Skills &amp; Tools</span>
+                <span class="font-mono text-mono-sm text-secondary">Extracted &amp; Editable</span>
+              </div>
+              <div id="preferred-tags" class="flex flex-wrap gap-2"></div>
+              <div class="mt-3 flex gap-2">
+                <input id="add-preferred-input" type="text" placeholder="Add preferred skill..." class="flex-1 rounded bg-surface-container-low border border-outline px-3 py-1.5 text-body-sm text-on-surface">
+                <button id="add-preferred-btn" type="button" class="px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface font-label text-label-sm hover:border-secondary">Add</button>
+              </div>
+            </div>
+
+            <div class="pt-gutter-sm border-t border-outline-variant grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant block mb-1">Experience Requirements</span>
+                <p id="res-exp" class="font-body text-body-sm text-on-surface">—</p>
+              </div>
+              <div>
+                <span class="font-label text-label-sm text-on-surface-variant block mb-1">Qualifications</span>
+                <p id="res-qual" class="font-body text-body-sm text-on-surface">—</p>
+              </div>
+              <div class="sm:col-span-2">
+                <span class="font-label text-label-sm text-on-surface-variant block mb-1">Soft Skills</span>
+                <p id="res-soft" class="font-body text-body-sm text-on-surface">—</p>
+              </div>
+            </div>
+
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+              <button id="save-jd-btn" type="button" class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">Save &amp; Update Skill Gaps</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <div class="relative w-72 max-w-[85vw] bg-surface-container-low border-r border-outline min-h-[1024px] p-gutter-lg flex flex-col justify-between gap-gutter-lg z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-on-surface">CAREERPILOT</span>
+          <button id="drawer-close" type="button" aria-label="Close menu" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Overview</a>
+          <a href="../my_career_profile/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">My Career Profile</a>
+          <a href="../job_description_analyzer/code.html" class="px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg">Job Description Analyzer</a>
+          <a href="../skill_gap_analysis/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Skill Gap Analysis</a>
+          <a href="../personalized_learning_roadmap/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Learning Roadmap</a>
+          <a href="../projects_and_evidence/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Projects &amp; Evidence</a>
+          <a href="../multi_company_comparison/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Company Comparison</a>
+          <a href="../pdf_report_preview/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Reports</a>
+          <a href="../settings/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Settings</a>
+        </nav>
+      </div>
+      <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" hidden role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-md py-3 rounded bg-surface-container-high border border-primary text-on-surface font-body text-body-sm"></div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('drawer-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeBtn = document.getElementById('drawer-close');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () { drawer.removeAttribute('hidden'); });
+        closeBtn.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+        backdrop.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+      }
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 2600);
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      const user = readJSON('careerpilot_user', {});
+      const onboarding = readJSON('careerpilot_onboarding', {});
+      const fullName = onboarding.name || user.name || '';
+      const initials = fullName
+        ? fullName.split(/\s+/).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join('')
+        : 'CP';
+      const metaText = onboarding.branch
+        ? onboarding.branch + (onboarding.graduationYear ? ' ' + onboarding.graduationYear : '')
+        : (user.email || 'Career Workspace');
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('sidebar-name').textContent = fullName || 'Student Account';
+      document.getElementById('sidebar-meta').textContent = metaText;
+
+      const KNOWN_SKILLS = [
+        'Python', 'SQL', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Pandas', 'NumPy',
+        'FastAPI', 'Django', 'Flask', 'Docker', 'Kubernetes', 'AWS', 'GCP', 'Azure',
+        'TypeScript', 'JavaScript', 'React', 'Node.js', 'PostgreSQL', 'MongoDB',
+        'Git', 'Linux', 'Terraform', 'Airflow', 'dbt', 'Tableau', 'Power BI',
+        'Java', 'C++', 'Go', 'REST APIs', 'GraphQL', 'CI/CD', 'Pytest', 'LangChain', 'RAG'
+      ];
+
+      let mandatorySkills = [];
+      let preferredSkills = [];
+      let currentQual = 'Not specified';
+      let currentSoft = 'Not specified';
+      let savedJDs = readJSON('careerpilot_jds', []);
+      if (!Array.isArray(savedJDs)) savedJDs = [];
+
+      const emptyBox = document.getElementById('jd-empty');
+      const skeleton = document.getElementById('jd-skeleton');
+      const results = document.getElementById('jd-results');
+      const editHint = document.getElementById('jd-edit-hint');
+
+      function showResultsView() {
+        emptyBox.setAttribute('hidden', '');
+        skeleton.setAttribute('hidden', '');
+        results.removeAttribute('hidden');
+        editHint.removeAttribute('hidden');
+      }
+
+      function showEmptyView() {
+        skeleton.setAttribute('hidden', '');
+        results.setAttribute('hidden', '');
+        editHint.setAttribute('hidden', '');
+        emptyBox.removeAttribute('hidden');
+      }
+
+      function renderTags(containerId, list, isMandatory) {
+        const container = document.getElementById(containerId);
+        if (!list.length) {
+          container.innerHTML = '<span class="font-body text-body-sm text-on-surface-variant">None extracted yet. Add skills below.</span>';
+          return;
+        }
+        container.innerHTML = list.map(function (item, idx) {
+          const edited = item.source === 'Added';
+          const cls = isMandatory
+            ? (edited ? 'bg-surface-container-high border border-secondary text-secondary' : 'bg-primary-container text-on-primary-container')
+            : (edited ? 'bg-surface-container-high border border-secondary text-secondary' : 'bg-surface-container-high border border-outline text-on-surface');
+          return (
+            '<span class="px-2.5 py-1 rounded font-label text-label-sm inline-flex items-center gap-1.5 ' + cls + '">' +
+              '<span>' + esc(item.label) + ' <em class="not-italic opacity-75">(' + (edited ? 'Added' : 'Extracted') + ')</em></span>' +
+              '<button type="button" data-idx="' + idx + '" aria-label="Remove ' + esc(item.label) + '" class="remove-tag hover:opacity-75">×</button>' +
+            '</span>'
+          );
+        }).join('');
+
+        container.querySelectorAll('.remove-tag').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            list.splice(Number(btn.dataset.idx), 1);
+            renderTags(containerId, list, isMandatory);
+          });
+        });
+      }
+
+      function persistJDs() {
+        try {
+          localStorage.setItem('careerpilot_jds', JSON.stringify(savedJDs));
+        } catch (_) {}
+      }
+
+      function renderSavedJDs() {
+        const el = document.getElementById('saved-jds-list');
+        if (!savedJDs.length) {
+          el.innerHTML = '<p class="py-3 text-on-surface-variant">No saved job descriptions yet. Analyze and save a posting to build your skill-gap baseline.</p>';
+          return;
+        }
+        el.innerHTML = savedJDs.map(function (jd, idx) {
+          return (
+            '<div class="py-2.5 flex items-center justify-between gap-2">' +
+              '<button type="button" data-open="' + idx + '" class="text-left ' + (jd.active ? 'text-on-surface font-medium' : 'text-on-surface-variant hover:text-on-surface') + '">' +
+                esc(jd.company) + ': ' + esc(jd.title) +
+              '</button>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                (jd.active ? '<span class="font-mono text-mono-sm text-secondary">Active</span>' : '') +
+                '<button type="button" data-del="' + idx + '" class="font-mono text-mono-sm text-error hover:underline">Delete</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        el.querySelectorAll('[data-open]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.dataset.open);
+            savedJDs.forEach(function (j, i) { j.active = i === idx; });
+            persistJDs();
+            const jd = savedJDs[idx];
+            document.getElementById('jd-company').value = jd.company;
+            document.getElementById('jd-title').value = jd.title;
+            if (jd.exp) document.getElementById('jd-exp').value = jd.exp;
+            if (jd.text) document.getElementById('jd-text').value = jd.text;
+            mandatorySkills = (jd.mandatory || []).map(function (s) { return Object.assign({}, s); });
+            preferredSkills = (jd.preferred || []).map(function (s) { return Object.assign({}, s); });
+            currentQual = jd.qualifications || 'Not specified';
+            currentSoft = jd.softSkills || 'Not specified';
+            document.getElementById('res-exp').textContent = jd.exp || document.getElementById('jd-exp').value;
+            document.getElementById('res-qual').textContent = currentQual;
+            document.getElementById('res-soft').textContent = currentSoft;
+            renderTags('mandatory-tags', mandatorySkills, true);
+            renderTags('preferred-tags', preferredSkills, false);
+            showResultsView();
+            renderSavedJDs();
+            showToast('Loaded ' + jd.company + ' requirements.');
+          });
+        });
+        el.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.dataset.del);
+            savedJDs.splice(idx, 1);
+            persistJDs();
+            renderSavedJDs();
+            showToast('Removed saved job description.');
+          });
+        });
+      }
+
+      document.getElementById('jd-empty-focus-btn').addEventListener('click', function () {
+        document.getElementById('jd-company').focus();
+      });
+
+      document.getElementById('add-mandatory-btn').addEventListener('click', function () {
+        const input = document.getElementById('add-mandatory-input');
+        const val = input.value.trim();
+        if (!val) return;
+        mandatorySkills.push({ label: val, source: 'Added' });
+        input.value = '';
+        renderTags('mandatory-tags', mandatorySkills, true);
+      });
+
+      document.getElementById('add-preferred-btn').addEventListener('click', function () {
+        const input = document.getElementById('add-preferred-input');
+        const val = input.value.trim();
+        if (!val) return;
+        preferredSkills.push({ label: val, source: 'Added' });
+        input.value = '';
+        renderTags('preferred-tags', preferredSkills, false);
+      });
+
+      function extractRequirements(text) {
+        const lower = text.toLowerCase();
+        const prefSplit = lower.search(/\b(preferred|nice to have|bonus|plus)\b/);
+        const mandatoryPart = prefSplit > 0 ? lower.slice(0, prefSplit) : lower;
+        const preferredPart = prefSplit > 0 ? lower.slice(prefSplit) : '';
+
+        const mOut = [];
+        const pOut = [];
+        KNOWN_SKILLS.forEach(function (skill) {
+          const escaped = skill.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp('(?:^|[^a-z0-9])' + escaped + '(?:$|[^a-z0-9])', 'i');
+          if (re.test(mandatoryPart)) {
+            mOut.push({ label: skill, source: 'Extracted' });
+          } else if (re.test(preferredPart)) {
+            pOut.push({ label: skill, source: 'Extracted' });
+          } else if (re.test(lower)) {
+            mOut.push({ label: skill, source: 'Extracted' });
+          }
+        });
+
+        const quals = [];
+        if (/b\.?tech|b\.?e\.?|bachelor|computer science|engineering degree/i.test(text)) quals.push('Bachelor\'s degree in CS / Engineering');
+        if (/m\.?tech|master|ms\b/i.test(text)) quals.push('Master\'s degree (optional)');
+
+        const softs = [];
+        if (/communicat/i.test(text)) softs.push('Technical communication');
+        if (/collaborat|cross[- ]functional|team/i.test(text)) softs.push('Cross-team collaboration');
+        if (/problem[- ]solving|analytical/i.test(text)) softs.push('Analytical problem solving');
+
+        return {
+          mandatory: mOut,
+          preferred: pOut,
+          qualifications: quals.length ? quals.join(', ') : 'Not explicitly specified in posting',
+          softSkills: softs.length ? softs.join(', ') : 'Not explicitly specified in posting'
+        };
+      }
+
+      const analyzeBtn = document.getElementById('analyze-btn');
+      const errBox = document.getElementById('jd-error');
+
+      analyzeBtn.addEventListener('click', function () {
+        const company = document.getElementById('jd-company').value.trim();
+        const title = document.getElementById('jd-title').value.trim();
+        const text = document.getElementById('jd-text').value.trim();
+        errBox.setAttribute('hidden', '');
+
+        if (!company || !title || text.length < 40) {
+          errBox.textContent = 'Enter a company name, job title, and at least 40 characters of job description text.';
+          errBox.removeAttribute('hidden');
+          return;
+        }
+
+        analyzeBtn.disabled = true;
+        analyzeBtn.textContent = 'Analyzing...';
+        emptyBox.setAttribute('hidden', '');
+        results.setAttribute('hidden', '');
+        skeleton.removeAttribute('hidden');
+
+        setTimeout(function () {
+          const parsed = extractRequirements(text);
+          mandatorySkills = parsed.mandatory;
+          preferredSkills = parsed.preferred;
+          currentQual = parsed.qualifications;
+          currentSoft = parsed.softSkills;
+
+          document.getElementById('res-exp').textContent = document.getElementById('jd-exp').value;
+          document.getElementById('res-qual').textContent = currentQual;
+          document.getElementById('res-soft').textContent = currentSoft;
+          renderTags('mandatory-tags', mandatorySkills, true);
+          renderTags('preferred-tags', preferredSkills, false);
+
+          showResultsView();
+          analyzeBtn.disabled = false;
+          analyzeBtn.textContent = 'Analyze Job Description';
+          showToast('Extracted skills from ' + company + ' job description.');
+        }, 450);
+      });
+
+      document.getElementById('save-jd-btn').addEventListener('click', function () {
+        const company = document.getElementById('jd-company').value.trim();
+        const title = document.getElementById('jd-title').value.trim();
+        const exp = document.getElementById('jd-exp').value;
+        const text = document.getElementById('jd-text').value.trim();
+        if (!company || !title) {
+          errBox.textContent = 'Enter a company name and job title before saving.';
+          errBox.removeAttribute('hidden');
+          return;
+        }
+        savedJDs.forEach(function (j) { j.active = false; });
+        const today = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        savedJDs.unshift({
+          id: 'jd-' + Date.now(),
+          company: company,
+          title: title,
+          exp: exp,
+          text: text,
+          mandatory: mandatorySkills.slice(),
+          preferred: preferredSkills.slice(),
+          qualifications: currentQual,
+          softSkills: currentSoft,
+          dateLabel: today,
+          active: true
+        });
+        persistJDs();
+        renderSavedJDs();
+        showToast('Saved job description and updated skill-gap baseline.');
+      });
+
+      const activeJD = savedJDs.find(function (j) { return j.active; }) || savedJDs[0];
+      if (activeJD) {
+        document.getElementById('jd-company').value = activeJD.company || '';
+        document.getElementById('jd-title').value = activeJD.title || '';
+        if (activeJD.exp) document.getElementById('jd-exp').value = activeJD.exp;
+        if (activeJD.text) document.getElementById('jd-text').value = activeJD.text;
+        mandatorySkills = (activeJD.mandatory || []).map(function (s) { return Object.assign({}, s); });
+        preferredSkills = (activeJD.preferred || []).map(function (s) { return Object.assign({}, s); });
+        currentQual = activeJD.qualifications || 'Not specified';
+        currentSoft = activeJD.softSkills || 'Not specified';
+        document.getElementById('res-exp').textContent = activeJD.exp || document.getElementById('jd-exp').value;
+        document.getElementById('res-qual').textContent = currentQual;
+        document.getElementById('res-soft').textContent = currentSoft;
+        renderTags('mandatory-tags', mandatorySkills, true);
+        renderTags('preferred-tags', preferredSkills, false);
+        showResultsView();
+      } else {
+        showEmptyView();
+      }
+      renderSavedJDs();
+    })();
+  </script>
+
+
+</body></html>

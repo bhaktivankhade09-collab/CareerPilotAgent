@@ -1,0 +1,110 @@
+{
+  "roles": {
+    "AI/ML Engineer": ["Python", "Statistics", "NumPy", "Pandas", "Machine Learning", "Scikit-learn"],
+    "Data Analyst": ["SQL", "Python", "Pandas", "Statistics"],
+    "Data Scientist": ["Python", "Statistics", "NumPy", "Pandas", "SQL", "Machine Learning", "Scikit-learn"],
+    "Generative AI Engineer": ["Python", "FastAPI", "Machine Learning", "SQL", "Docker"],
+    "Python Developer": ["Python", "Git", "SQL", "PostgreSQL", "FastAPI", "Django"],
+    "Full Stack Developer": ["JavaScript", "TypeScript", "React", "Node.js", "SQL", "PostgreSQL", "Git"],
+    "Software Engineer": ["Python", "Java", "Git", "SQL", "Statistics"],
+    "Cloud Engineer": ["Linux", "Networking", "AWS", "Docker", "Git"],
+    "Cybersecurity Engineer": ["Linux", "Networking", "Web Security", "AWS", "Git"]
+  },
+  "skills": {
+    "Python": [
+      {"id":"fundamentals","title":"Python language fundamentals","topics":["types and control flow","functions and modules"],"hours":8,"exercise":"Implement a small command-line tool with input validation and clear functions.","criteria":"The tool handles valid and invalid inputs and has at least three focused tests."},
+      {"id":"data","title":"Data structures, errors, and files","topics":["collections and iteration","exceptions and file I/O"],"hours":8,"exercise":"Parse a structured text file, validate records, and report malformed rows.","criteria":"Valid records are processed and malformed rows produce actionable messages."},
+      {"id":"testing","title":"Testing and maintainable Python","topics":["pytest basics","typing and refactoring"],"hours":8,"exercise":"Add unit tests and type annotations to one existing Python project.","criteria":"Tests cover normal and edge cases and the modules have clear responsibilities."}
+    ],
+    "JavaScript": [
+      {"id":"fundamentals","title":"JavaScript language foundations","topics":["scope and functions","arrays and objects"],"hours":8,"exercise":"Build a small data transformation module using plain JavaScript.","criteria":"The module handles empty and malformed inputs with predictable results."},
+      {"id":"async","title":"Asynchronous JavaScript","topics":["promises","async and await","error handling"],"hours":8,"exercise":"Fetch and normalize remote data with timeout and error states.","criteria":"Success, failure, and timeout paths are handled without unhandled rejections."},
+      {"id":"quality","title":"JavaScript testing and browser behavior","topics":["modules","unit testing","browser APIs"],"hours":8,"exercise":"Add tests for a utility module used by a small browser feature.","criteria":"Tests cover boundary cases and the feature works after page refresh."}
+    ],
+    "TypeScript": [
+      {"id":"types","title":"TypeScript type foundations","topics":["unions and interfaces","narrowing and generics"],"hours":8,"exercise":"Model a validated API response with discriminated unions.","criteria":"Invalid states are rejected by the type checker."},
+      {"id":"application","title":"Typed application boundaries","topics":["form types","API error types"],"hours":8,"exercise":"Add type-safe validation and error handling to a small feature.","criteria":"The feature builds with strict type checking and handles invalid input."}
+    ],
+    "Java": [
+      {"id":"fundamentals","title":"Java language and object basics","topics":["types and control flow","classes and interfaces"],"hours":8,"exercise":"Model a small domain with validated constructors and focused methods.","criteria":"Invalid state cannot be created through the public API."},
+      {"id":"collections","title":"Collections and error handling","topics":["collections","exceptions","generics"],"hours":8,"exercise":"Build a searchable in-memory catalogue with boundary tests.","criteria":"Search and update operations handle empty and duplicate records correctly."}
+    ],
+    "SQL": [
+      {"id":"queries","title":"Relational queries and joins","topics":["filtering and sorting","joins and grouping"],"hours":8,"exercise":"Answer a set of business questions using joins and aggregation.","criteria":"Queries return correct results on a small documented schema."},
+      {"id":"analysis","title":"Analytical SQL","topics":["CTEs","window functions","null handling"],"hours":10,"exercise":"Create a cohort or ranking analysis using CTEs and window functions.","criteria":"Results are checked against hand-calculated sample rows."},
+      {"id":"data-models","title":"Schema and query reasoning","topics":["keys and constraints","indexes and query plans"],"hours":8,"exercise":"Design a normalized schema and compare a query plan before and after an index.","criteria":"The schema enforces stated constraints and the index rationale is documented."}
+    ],
+    "PostgreSQL": [
+      {"id":"schema","title":"PostgreSQL schema and constraints","topics":["tables and data types","keys and constraints"],"hours":8,"exercise":"Create a relational schema with constraints for a small application.","criteria":"Invalid relationships and duplicate identifiers are rejected."},
+      {"id":"queries","title":"PostgreSQL querying and transactions","topics":["joins and CTEs","transactions and isolation"],"hours":10,"exercise":"Implement a multi-step data update inside a transaction.","criteria":"A failed step rolls back without leaving partial changes."}
+    ],
+    "MySQL": [
+      {"id":"schema","title":"MySQL schema and relational queries","topics":["tables and constraints","joins and aggregation"],"hours":10,"exercise":"Create and query a small normalized schema.","criteria":"Sample queries return expected rows and invalid references are rejected."},
+      {"id":"transactions","title":"MySQL transactions and indexes","topics":["transactions","indexes and query plans"],"hours":8,"exercise":"Benchmark a representative query before and after an appropriate index.","criteria":"The performance change and trade-offs are recorded."}
+    ],
+    "React": [
+      {"id":"components","title":"React components and state","topics":["component composition","props and state"],"hours":8,"exercise":"Build a reusable, stateful interface for a small workflow.","criteria":"State changes render correctly and component responsibilities are focused."},
+      {"id":"effects","title":"Forms and asynchronous effects","topics":["form validation","effects and cleanup"],"hours":10,"exercise":"Build a form that submits asynchronously and supports retry and cancellation.","criteria":"Loading, success, empty, and error states render without stale updates."},
+      {"id":"accessibility","title":"Accessible React interactions","topics":["semantic controls","keyboard and screen-reader feedback"],"hours":6,"exercise":"Audit and improve keyboard operation and labels in the feature.","criteria":"All controls have accessible names and can be operated by keyboard."}
+    ],
+    "Node.js": [
+      {"id":"runtime","title":"Node.js modules and runtime","topics":["module boundaries","configuration and process"],"hours":8,"exercise":"Create a small command-line service with validated configuration.","criteria":"Missing configuration fails with an actionable message."},
+      {"id":"api","title":"Node.js API and asynchronous work","topics":["HTTP handlers","async errors and timeouts"],"hours":10,"exercise":"Build a small API route with validation and bounded external calls.","criteria":"Malformed input and upstream failures return useful status codes."}
+    ],
+    "FastAPI": [
+      {"id":"schemas","title":"FastAPI request and response schemas","topics":["Pydantic models","validation errors"],"hours":8,"exercise":"Create a typed endpoint for a student-facing analysis request.","criteria":"Invalid payloads are rejected and response fields are documented."},
+      {"id":"security","title":"Authentication and API reliability","topics":["dependency injection","authorization and timeouts"],"hours":10,"exercise":"Protect an endpoint with verified identity and bounded downstream calls.","criteria":"Unauthenticated and invalid requests fail safely with correct status codes."}
+    ],
+    "Django": [
+      {"id":"models","title":"Django models and validation","topics":["models and relations","forms and validation"],"hours":10,"exercise":"Build a small data-backed feature with validated model updates.","criteria":"Invalid input is rejected and data relationships are consistent."},
+      {"id":"api","title":"Django API and testing","topics":["REST serialization","permissions and tests"],"hours":10,"exercise":"Add a permission-protected endpoint and request tests.","criteria":"Tests cover unauthorized access and valid student-owned records."}
+    ],
+    "Machine Learning": [
+      {"id":"problem","title":"Frame and prepare a learning problem","topics":["labels and leakage","train and validation splits"],"hours":10,"exercise":"Write a problem statement and build a leakage-aware data split.","criteria":"The target, features, split method, and limitations are documented."},
+      {"id":"baseline","title":"Build and evaluate a baseline model","topics":["baseline selection","metrics and error analysis"],"hours":12,"exercise":"Compare a baseline with one candidate model using suitable metrics.","criteria":"Evaluation uses held-out data and includes an error analysis."},
+      {"id":"responsible","title":"Model limitations and reproducibility","topics":["reproducible runs","data limitations and bias"],"hours":8,"exercise":"Document a model card with known limitations and reproducible steps.","criteria":"Another student can reproduce the evaluation from the documented process."}
+    ],
+    "Scikit-learn": [
+      {"id":"pipeline","title":"Scikit-learn preprocessing pipelines","topics":["ColumnTransformer","Pipeline and leakage prevention"],"hours":8,"exercise":"Create a preprocessing and estimator pipeline for mixed feature types.","criteria":"Preprocessing is fitted only on training folds."},
+      {"id":"validation","title":"Cross-validation and model selection","topics":["cross-validation","hyperparameter search"],"hours":10,"exercise":"Compare two estimators with cross-validation and a held-out set.","criteria":"The evaluation separates model selection from final assessment."},
+      {"id":"inspection","title":"Model inspection and error analysis","topics":["confusion and residual analysis","feature inspection"],"hours":8,"exercise":"Inspect failure cases and write a short model evaluation report.","criteria":"The report includes metrics, failure examples, and limitations."}
+    ],
+    "Pandas": [
+      {"id":"clean","title":"Load, inspect, and clean tabular data","topics":["DataFrame operations","missing and inconsistent values"],"hours":8,"exercise":"Clean a documented public or course-provided dataset and record each transformation.","criteria":"Transformations are reproducible and row counts are explained."},
+      {"id":"analysis","title":"Group, join, and analyze data","topics":["groupby and aggregation","merge and reshape"],"hours":8,"exercise":"Produce a concise analysis table from two related datasets.","criteria":"Join keys and aggregation logic are validated."}
+    ],
+    "NumPy": [
+      {"id":"arrays","title":"Array operations and vectorization","topics":["shape and broadcasting","vectorized operations"],"hours":8,"exercise":"Replace a loop-based numerical calculation with a tested vectorized version.","criteria":"Results match a reference implementation within a stated tolerance."},
+      {"id":"numerics","title":"Numerical reasoning and reproducibility","topics":["masking and reductions","random generators"],"hours":6,"exercise":"Build a reproducible simulation and summarize its output.","criteria":"Results can be regenerated from a fixed seed and documented assumptions."}
+    ],
+    "Statistics": [
+      {"id":"descriptive","title":"Describe and visualize data","topics":["distributions and spread","sampling and outliers"],"hours":8,"exercise":"Summarize a dataset and explain how outliers affect the chosen statistics.","criteria":"The summary uses appropriate measures and states its limitations."},
+      {"id":"inference","title":"Inference and experiments","topics":["confidence intervals","hypothesis tests and A/B testing"],"hours":10,"exercise":"Analyze a small experiment and explain uncertainty and practical effect size.","criteria":"The conclusion distinguishes statistical evidence from practical significance."}
+    ],
+    "AWS": [
+      {"id":"core","title":"AWS identity and core services","topics":["IAM fundamentals","compute, storage, and networking overview"],"hours":10,"exercise":"Design a least-privilege deployment diagram for a small student application.","criteria":"Trust boundaries and required permissions are documented."},
+      {"id":"operations","title":"AWS reliability and cost awareness","topics":["logging and monitoring","availability and cost trade-offs"],"hours":8,"exercise":"Create an operational checklist for a sample deployment.","criteria":"The checklist covers failure signals, recovery, and cost drivers."}
+    ],
+    "Docker": [
+      {"id":"images","title":"Container images and reproducible builds","topics":["Dockerfiles and layers","environment configuration"],"hours":8,"exercise":"Containerize a small app without embedding credentials.","criteria":"The image builds reproducibly and secrets are injected at runtime."},
+      {"id":"runtime","title":"Container networking and operations","topics":["ports and networks","health checks and volumes"],"hours":8,"exercise":"Run the app with a database using a local compose file.","criteria":"Services communicate over a private network and health checks work."}
+    ],
+    "Git": [
+      {"id":"workflow","title":"Version control collaboration","topics":["branches and commits","merge conflict resolution"],"hours":6,"exercise":"Use a feature branch and reviewable commits for a small change.","criteria":"The branch history is understandable and conflicts are resolved safely."},
+      {"id":"quality","title":"Code review and delivery hygiene","topics":["pull request review","ignore files and secret hygiene"],"hours":6,"exercise":"Review a change for correctness, tests, and accidental secrets.","criteria":"The review identifies actionable issues without committing credentials."}
+    ],
+    "Communication": [
+      {"id":"writing","title":"Explain technical work clearly","topics":["audience and structure","evidence-based claims"],"hours":6,"exercise":"Write a concise project summary with decisions, evidence, and limitations.","criteria":"A peer can explain the problem and outcome after reading the summary."},
+      {"id":"presentation","title":"Discuss trade-offs and feedback","topics":["technical walkthrough","questions and feedback"],"hours":6,"exercise":"Give a short walkthrough and record questions that changed your explanation.","criteria":"The walkthrough explains one decision and its trade-offs accurately."}
+    ],
+    "Linux": [
+      {"id":"shell","title":"Linux shell and file permissions","topics":["navigation and pipelines","users and permissions"],"hours":8,"exercise":"Write a shell workflow that processes files with safe permissions.","criteria":"The workflow handles missing files and avoids exposing private data."}
+    ],
+    "Networking": [
+      {"id":"fundamentals","title":"Networking fundamentals","topics":["DNS and IP addressing","TCP, TLS, and HTTP"],"hours":10,"exercise":"Trace a browser request through DNS, TLS, and an HTTP service.","criteria":"The explanation identifies the endpoints, protocol, and trust boundaries."}
+    ],
+    "Web Security": [
+      {"id":"web","title":"Web application security foundations","topics":["authentication and authorization","input validation and common web risks"],"hours":10,"exercise":"Threat-model a small web form and implement server-side validation.","criteria":"The threat model includes abuse cases and the server rejects invalid input."}
+    ]
+  }
+}

@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects and Evidence | CAREERPILOT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397BFF',
+        'on-primary': '#080A0E',
+        'primary-container': '#002C71',
+        'on-primary-container': '#DAE2FF',
+        'secondary': '#75B7FF',
+        'on-secondary': '#080A0E',
+        'secondary-container': '#003258',
+        'on-secondary-container': '#D1E4FF',
+        'surface': '#080A0E',
+        'surface-container-low': '#10141C',
+        'surface-container': '#171D27',
+        'surface-container-high': '#1F2735',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#A4ADBA',
+        'outline': '#2C303D',
+        'outline-variant': '#1D222C',
+        'success': '#21C45D',
+        'on-success': '#080A0E',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F7BE1D',
+        'on-warning': '#080A0E',
+        'warning-container': '#3F2E00',
+        'on-warning-container': '#FFDF9A',
+        'error': '#FF5451',
+        'on-error': '#080A0E',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 bg-surface-container-low border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../public_landing_page/code.html" class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2C303D" stroke-width="1.5"></rect>
+            <path d="M8 20L14 7L20 20L14 16.5L8 20Z" stroke="#397BFF" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-label-lg tracking-wider text-on-surface">CAREERPILOT</span>
+        </a>
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+          <a href="../my_career_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span><span>My Career Profile</span></a>
+          <a href="../job_description_analyzer/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span><span>Job Description Analyzer</span></a>
+          <a href="../skill_gap_analysis/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span><span>Skill Gap Analysis</span></a>
+          <a href="../personalized_learning_roadmap/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span><span>Learning Roadmap</span></a>
+          <a href="../projects_and_evidence/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg border border-outline"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">folder_code</span><span>Projects &amp; Evidence</span></a>
+          <a href="../multi_company_comparison/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span><span>Company Comparison</span></a>
+          <a href="../pdf_report_preview/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span><span>Reports</span></a>
+          <a href="../settings/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span><span>Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg shrink-0">CP</div>
+          <div class="min-w-0">
+            <p id="sidebar-name" class="font-body text-label-md text-on-surface truncate">Student Account</p>
+            <p id="sidebar-meta" class="font-body text-body-sm text-on-surface-variant truncate">Career Workspace</p>
+          </div>
+        </div>
+        <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-secondary font-body text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="drawer-toggle" type="button" aria-label="Open workspace menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface">Projects &amp; Evidence</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl max-w-[1150px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <!-- Add / Edit Project Form -->
+        <section class="lg:col-span-5 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md h-fit">
+          <div class="flex items-center justify-between">
+            <h1 id="form-heading" class="font-headline text-headline-md text-on-surface">Add Project Evidence</h1>
+            <button id="cancel-edit-btn" type="button" hidden class="font-body text-label-sm text-secondary hover:underline">Cancel Edit</button>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-variant">
+            Submitted GitHub links are marked as <strong class="text-on-surface">Link provided</strong> until an evaluation or review occurs.
+          </p>
+          <div id="proj-error" hidden role="alert" class="p-gutter-sm rounded bg-error-container border border-error text-on-error-container font-body text-body-sm"></div>
+
+          <form id="project-form" class="flex flex-col gap-gutter-sm" novalidate>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Project title <span class="text-error">*</span></span>
+              <input id="proj-title" type="text" required placeholder="e.g., Real-Time Fraud Scoring API" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Description <span class="text-error">*</span></span>
+              <textarea id="proj-desc" rows="3" required placeholder="Brief summary of architecture and measurable outcomes" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface"></textarea>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Associated skills (comma-separated)</span>
+              <input id="proj-skills" type="text" placeholder="Python, FastAPI, PostgreSQL, Docker" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">GitHub repository URL</span>
+              <input id="proj-repo" type="url" placeholder="https://github.com/username/repo" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface">Completion status</span>
+              <select id="proj-status" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface">
+                <option value="In Progress">In Progress</option>
+                <option value="Completed" selected>Completed</option>
+              </select>
+            </label>
+            <button id="proj-submit-btn" type="submit" class="mt-2 w-full py-2.5 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">Save Project</button>
+          </form>
+        </section>
+
+        <!-- Documented Evidence List -->
+        <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Documented Artifacts</h2>
+            <span id="proj-count" class="font-mono text-mono-sm text-on-surface-variant">0 items</span>
+          </div>
+          <div id="projects-list" class="flex flex-col gap-gutter-md">
+            <!-- Populated by script -->
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <div class="relative w-72 max-w-[85vw] bg-surface-container-low border-r border-outline min-h-[1024px] p-gutter-lg flex flex-col justify-between gap-gutter-lg z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-on-surface">CAREERPILOT</span>
+          <button id="drawer-close" type="button" aria-label="Close menu" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Overview</a>
+          <a href="../my_career_profile/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">My Career Profile</a>
+          <a href="../job_description_analyzer/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Job Description Analyzer</a>
+          <a href="../skill_gap_analysis/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Skill Gap Analysis</a>
+          <a href="../personalized_learning_roadmap/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Learning Roadmap</a>
+          <a href="../projects_and_evidence/code.html" class="px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg">Projects &amp; Evidence</a>
+          <a href="../multi_company_comparison/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Company Comparison</a>
+          <a href="../pdf_report_preview/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Reports</a>
+          <a href="../settings/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Settings</a>
+        </nav>
+      </div>
+      <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-md py-3 rounded bg-surface-container-high border border-primary text-on-surface font-body text-body-sm"></div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('drawer-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeBtn = document.getElementById('drawer-close');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () { drawer.removeAttribute('hidden'); });
+        closeBtn.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+        backdrop.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+      }
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 2600);
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      const user = readJSON('careerpilot_user', {});
+      const onboarding = readJSON('careerpilot_onboarding', {});
+      const fullName = onboarding.name || user.name || '';
+      const initials = fullName
+        ? fullName.split(/\s+/).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join('')
+        : 'CP';
+      const metaText = onboarding.branch
+        ? onboarding.branch + (onboarding.graduationYear ? ' ' + onboarding.graduationYear : '')
+        : (user.email || 'Career Workspace');
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('sidebar-name').textContent = fullName || 'Student Account';
+      document.getElementById('sidebar-meta').textContent = metaText;
+
+      const GITHUB_REGEX = /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/?$/;
+      let editingId = null;
+
+      let projects = readJSON('careerpilot_projects', []);
+      if (!Array.isArray(projects)) projects = [];
+
+      function saveProjects() {
+        try {
+          localStorage.setItem('careerpilot_projects', JSON.stringify(projects));
+        } catch (_) {}
+      }
+
+      function renderProjects() {
+        const listEl = document.getElementById('projects-list');
+        document.getElementById('proj-count').textContent = projects.length + (projects.length === 1 ? ' item' : ' items');
+
+        if (!projects.length) {
+          listEl.innerHTML =
+            '<div class="bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-md min-h-[280px]">' +
+              '<div class="w-12 h-12 rounded-lg bg-surface-container-low border border-outline flex items-center justify-center text-primary">' +
+                '<span class="material-symbols-outlined text-[24px]" aria-hidden="true">folder_code</span>' +
+              '</div>' +
+              '<div class="flex flex-col gap-gutter-xs max-w-sm">' +
+                '<h3 class="font-title text-title-lg text-on-surface">Showcase your skills through projects.</h3>' +
+                '<p class="font-body text-body-sm text-on-surface-variant">Add your projects to build evidence of your practical experience.</p>' +
+              '</div>' +
+              '<button id="empty-add-proj-btn" type="button" class="px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">Add Your First Project</button>' +
+            '</div>';
+          document.getElementById('empty-add-proj-btn').addEventListener('click', function () {
+            document.getElementById('proj-title').focus();
+          });
+          return;
+        }
+
+        listEl.innerHTML = projects.map(function (p) {
+          const hasRepo = Boolean(p.repo);
+          const badgeCls = hasRepo ? 'bg-primary-container text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant';
+          const badgeLabel = hasRepo ? 'Link provided' : 'Self-reported';
+          const skillTags = (p.skills || []).map(function (s) {
+            return '<span class="px-2 py-0.5 rounded bg-surface-container-low border border-outline-variant font-label text-label-sm text-on-surface-variant">' + esc(s) + '</span>';
+          }).join('');
+
+          return (
+            '<article class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">' +
+              '<div class="flex items-start justify-between gap-gutter-md">' +
+                '<div>' +
+                  '<h3 class="font-title text-title-lg text-on-surface">' + esc(p.title) + '</h3>' +
+                  '<p class="font-body text-body-sm text-on-surface-variant">' + esc(p.status) + '</p>' +
+                '</div>' +
+                '<span class="px-2.5 py-1 rounded ' + badgeCls + ' font-label text-label-sm shrink-0">' + badgeLabel + '</span>' +
+              '</div>' +
+              '<p class="font-body text-body-sm text-on-surface-variant">' + esc(p.desc) + '</p>' +
+              (skillTags ? '<div class="flex flex-wrap gap-1.5">' + skillTags + '</div>' : '') +
+              '<div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant gap-2">' +
+                (hasRepo ? '<span class="font-mono text-mono-sm text-secondary truncate">' + esc(p.repo.replace(/^https?:\/\//, '')) + '</span>' : '<span class="font-mono text-mono-sm text-on-surface-variant">No repository linked</span>') +
+                '<div class="flex items-center gap-3 shrink-0">' +
+                  '<button type="button" data-edit="' + esc(p.id) + '" class="font-body text-label-sm text-secondary hover:underline">Edit</button>' +
+                  '<button type="button" data-del="' + esc(p.id) + '" class="font-body text-label-sm text-error hover:underline">Delete</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        listEl.querySelectorAll('[data-edit]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = projects.find(function (item) { return item.id === btn.dataset.edit; });
+            if (!p) return;
+            editingId = p.id;
+            document.getElementById('form-heading').textContent = 'Edit Project Evidence';
+            document.getElementById('proj-submit-btn').textContent = 'Update Project';
+            document.getElementById('cancel-edit-btn').removeAttribute('hidden');
+            document.getElementById('proj-title').value = p.title;
+            document.getElementById('proj-desc').value = p.desc;
+            document.getElementById('proj-skills').value = (p.skills || []).join(', ');
+            document.getElementById('proj-repo').value = p.repo || '';
+            document.getElementById('proj-status').value = p.status || 'Completed';
+          });
+        });
+
+        listEl.querySelectorAll('[data-del]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            projects = projects.filter(function (item) { return item.id !== btn.dataset.del; });
+            saveProjects();
+            renderProjects();
+            showToast('Removed project artifact.');
+          });
+        });
+      }
+
+      function resetForm() {
+        editingId = null;
+        document.getElementById('form-heading').textContent = 'Add Project Evidence';
+        document.getElementById('proj-submit-btn').textContent = 'Save Project';
+        document.getElementById('cancel-edit-btn').setAttribute('hidden', '');
+        document.getElementById('project-form').reset();
+        document.getElementById('proj-error').setAttribute('hidden', '');
+      }
+
+      document.getElementById('cancel-edit-btn').addEventListener('click', resetForm);
+
+      document.getElementById('project-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const errBox = document.getElementById('proj-error');
+        errBox.setAttribute('hidden', '');
+
+        const title = document.getElementById('proj-title').value.trim();
+        const desc = document.getElementById('proj-desc').value.trim();
+        const skillsRaw = document.getElementById('proj-skills').value;
+        const repo = document.getElementById('proj-repo').value.trim();
+        const status = document.getElementById('proj-status').value;
+
+        if (!title || !desc) {
+          errBox.textContent = 'Project title and description are required.';
+          errBox.removeAttribute('hidden');
+          return;
+        }
+        if (repo && !GITHUB_REGEX.test(repo)) {
+          errBox.textContent = 'GitHub URL must match https://github.com/username/repository.';
+          errBox.removeAttribute('hidden');
+          return;
+        }
+
+        const skills = skillsRaw.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+
+        if (editingId) {
+          const target = projects.find(function (p) { return p.id === editingId; });
+          if (target) {
+            target.title = title;
+            target.desc = desc;
+            target.skills = skills;
+            target.repo = repo;
+            target.status = status;
+          }
+          showToast('Updated project evidence.');
+        } else {
+          projects.unshift({
+            id: 'p-' + Date.now(),
+            title: title,
+            desc: desc,
+            skills: skills,
+            repo: repo,
+            status: status
+          });
+          showToast('Saved new project artifact.');
+        }
+
+        saveProjects();
+        resetForm();
+        renderProjects();
+      });
+
+      renderProjects();
+    })();
+  </script>
+
+
+</body></html>

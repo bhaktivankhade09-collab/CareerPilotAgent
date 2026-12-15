@@ -1,0 +1,470 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | CAREERPILOT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397BFF',
+        'on-primary': '#080A0E',
+        'primary-container': '#002C71',
+        'on-primary-container': '#DAE2FF',
+        'secondary': '#75B7FF',
+        'on-secondary': '#080A0E',
+        'secondary-container': '#003258',
+        'on-secondary-container': '#D1E4FF',
+        'surface': '#080A0E',
+        'surface-container-low': '#10141C',
+        'surface-container': '#171D27',
+        'surface-container-high': '#1F2735',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#A4ADBA',
+        'outline': '#2C303D',
+        'outline-variant': '#1D222C',
+        'success': '#21C45D',
+        'on-success': '#080A0E',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F7BE1D',
+        'on-warning': '#080A0E',
+        'warning-container': '#3F2E00',
+        'on-warning-container': '#FFDF9A',
+        'error': '#FF5451',
+        'on-error': '#080A0E',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 bg-surface-container-low border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../public_landing_page/code.html" class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2C303D" stroke-width="1.5"></rect>
+            <path d="M8 20L14 7L20 20L14 16.5L8 20Z" stroke="#397BFF" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-label-lg tracking-wider text-on-surface">CAREERPILOT</span>
+        </a>
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span><span>Overview</span></a>
+          <a href="../my_career_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span><span>My Career Profile</span></a>
+          <a href="../job_description_analyzer/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span><span>Job Description Analyzer</span></a>
+          <a href="../skill_gap_analysis/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span><span>Skill Gap Analysis</span></a>
+          <a href="../personalized_learning_roadmap/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span><span>Learning Roadmap</span></a>
+          <a href="../projects_and_evidence/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_code</span><span>Projects &amp; Evidence</span></a>
+          <a href="../multi_company_comparison/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span><span>Company Comparison</span></a>
+          <a href="../pdf_report_preview/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span><span>Reports</span></a>
+          <a href="../settings/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg border border-outline"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">settings</span><span>Settings</span></a>
+        </nav>
+      </div>
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg shrink-0">CP</div>
+          <div class="min-w-0">
+            <p id="sidebar-name" class="font-body text-label-md text-on-surface truncate">Student Account</p>
+            <p id="sidebar-meta" class="font-body text-body-sm text-on-surface-variant truncate">Career Workspace</p>
+          </div>
+        </div>
+        <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-secondary font-body text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="drawer-toggle" type="button" aria-label="Open workspace menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-title text-title-md text-on-surface">Settings</span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg md:p-gutter-xl max-w-[840px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <!-- Personal Info -->
+        <section class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-on-surface">Personal Information</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Full name</span>
+              <input id="set-name" type="text" placeholder="Enter your full name" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-md text-on-surface placeholder:text-on-surface-variant">
+            </label>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Account email</span>
+              <div class="flex items-center gap-2">
+                <input id="set-email" type="email" placeholder="you@university.edu" readonly class="flex-1 rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-md text-on-surface-variant placeholder:text-on-surface-variant">
+                <button id="open-email-modal" type="button" class="px-3 py-2.5 rounded bg-surface-container-high border border-outline text-on-surface font-body text-label-sm hover:border-secondary shrink-0">Change Email</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button id="save-personal-btn" type="button" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">Save Changes</button>
+          </div>
+        </section>
+
+        <!-- Career & Notification Preferences -->
+        <section class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Career &amp; Notification Preferences</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pb-gutter-sm border-b border-outline-variant">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Target Career Role</span>
+              <select id="set-role" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-sm text-on-surface">
+                <option value="AI/ML Engineer">AI/ML Engineer</option>
+                <option value="Data Analyst">Data Analyst</option>
+                <option value="Data Scientist">Data Scientist</option>
+                <option value="Generative AI Engineer">Generative AI Engineer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Full Stack Developer">Full Stack Developer</option>
+                <option value="Software Engineer">Software Engineer</option>
+                <option value="Cloud Engineer">Cloud Engineer</option>
+                <option value="Cybersecurity Engineer">Cybersecurity Engineer</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-variant">Preferred Learning Style</span>
+              <select id="set-style" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-sm text-on-surface">
+                <option value="Project-first with targeted documentation">Project-first with targeted documentation</option>
+                <option value="Structured courses and guided exercises">Structured courses and guided exercises</option>
+                <option value="Balanced theory and implementation">Balanced theory and implementation</option>
+              </select>
+            </label>
+          </div>
+          <label class="flex items-center justify-between py-2 border-b border-outline-variant cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Weekly roadmap milestone reminders</span>
+            <input id="set-reminders" type="checkbox" checked class="rounded bg-surface-container-low border-outline text-primary focus:ring-primary">
+          </label>
+          <label class="flex items-center justify-between py-2 cursor-pointer">
+            <span class="font-body text-body-md text-on-surface">Include evidence links in PDF reports</span>
+            <input id="set-include-evidence" type="checkbox" checked class="rounded bg-surface-container-low border-outline text-primary focus:ring-primary">
+          </label>
+        </section>
+
+        <!-- Password & Security -->
+        <section class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Password &amp; Security</h2>
+          <div id="security-error" hidden role="alert" class="p-gutter-sm rounded bg-error-container border border-error text-on-error-container font-body text-body-sm"></div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="send-reset-btn" type="button" class="px-gutter-md py-2.5 rounded bg-surface-container-low border border-outline text-on-surface font-body text-label-lg hover:border-secondary">Send Password Reset Email</button>
+            <a href="../sign_in/code.html" class="px-gutter-md py-2.5 rounded bg-surface-container-low border border-outline text-on-surface-variant font-body text-label-lg hover:text-on-surface hover:border-secondary">Sign Out</a>
+          </div>
+        </section>
+
+        <!-- Destructive Zone -->
+        <section class="bg-surface-container border border-error rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-title text-title-lg text-on-surface">Delete Account</h2>
+            <p class="font-body text-body-sm text-on-surface-variant">Permanently remove your student profile, saved job descriptions, and roadmap data.</p>
+          </div>
+          <button id="open-delete-modal" type="button" class="px-gutter-md py-2.5 rounded bg-error-container border border-error text-on-error-container font-body text-label-lg hover:bg-error hover:text-on-error shrink-0">Delete Account</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Change Email Modal -->
+  <div id="email-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg">
+    <div id="email-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="email-modal-title" class="relative w-full max-w-md bg-surface-container border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md z-10">
+      <h2 id="email-modal-title" class="font-headline text-headline-md text-on-surface">Change Account Email</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">Enter your current password to confirm your new email address.</p>
+      <div id="email-modal-err" hidden role="alert" class="p-gutter-sm rounded bg-error-container border border-error text-on-error-container font-body text-body-sm"></div>
+      <form id="email-modal-form" class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">New email address</span>
+          <input id="new-email-input" type="email" required placeholder="new.email@university.edu" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface">Current password</span>
+          <input id="reauth-pw-input" type="password" required placeholder="Enter current password" class="rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface">
+        </label>
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <button id="cancel-email-modal" type="button" class="px-gutter-md py-2 rounded bg-surface-container-low border border-outline text-on-surface font-body text-label-lg">Cancel</button>
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">Update Email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Typed Confirmation Delete Modal -->
+  <div id="delete-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg">
+    <div id="delete-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" class="relative w-full max-w-md bg-surface-container border border-error rounded-lg p-gutter-xl flex flex-col gap-gutter-md z-10">
+      <h2 id="delete-modal-title" class="font-headline text-headline-md text-on-surface">Confirm Account Deletion</h2>
+      <p class="font-body text-body-sm text-on-surface-variant">
+        This action cannot be undone. Type <strong class="font-mono text-on-surface">DELETE</strong> below to confirm permanent removal.
+      </p>
+      <input id="delete-confirm-input" type="text" placeholder="Type DELETE" class="rounded bg-surface-container-low border border-outline px-3 py-2.5 text-body-md text-on-surface font-mono">
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+        <button id="cancel-delete-modal" type="button" class="px-gutter-md py-2 rounded bg-surface-container-low border border-outline text-on-surface font-body text-label-lg">Cancel</button>
+        <button id="confirm-delete-btn" type="button" disabled class="px-gutter-md py-2 rounded bg-error text-on-error font-body text-label-lg disabled:opacity-40 disabled:cursor-not-allowed">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <div class="relative w-72 max-w-[85vw] bg-surface-container-low border-r border-outline min-h-[1024px] p-gutter-lg flex flex-col justify-between gap-gutter-lg z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-on-surface">CAREERPILOT</span>
+          <button id="drawer-close" type="button" aria-label="Close menu" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Overview</a>
+          <a href="../my_career_profile/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">My Career Profile</a>
+          <a href="../job_description_analyzer/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Job Description Analyzer</a>
+          <a href="../skill_gap_analysis/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Skill Gap Analysis</a>
+          <a href="../personalized_learning_roadmap/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Learning Roadmap</a>
+          <a href="../projects_and_evidence/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Projects &amp; Evidence</a>
+          <a href="../multi_company_comparison/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Company Comparison</a>
+          <a href="../pdf_report_preview/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Reports</a>
+          <a href="../settings/code.html" class="px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg">Settings</a>
+        </nav>
+      </div>
+      <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 px-gutter-md py-3 rounded bg-surface-container-high border border-primary text-on-surface font-body text-body-sm"></div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('drawer-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeBtn = document.getElementById('drawer-close');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () { drawer.removeAttribute('hidden'); });
+        closeBtn.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+        backdrop.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+      }
+
+      const toast = document.getElementById('toast');
+      let toastTimer;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.removeAttribute('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.setAttribute('hidden', ''); }, 2600);
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+
+      function refreshSidebar() {
+        const user = readJSON('careerpilot_user', {});
+        const ob = readJSON('careerpilot_onboarding', {});
+        const fullName = ob.name || user.name || '';
+        const initials = fullName
+          ? fullName.split(/\s+/).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join('')
+          : 'CP';
+        const metaText = ob.branch
+          ? ob.branch + (ob.graduationYear ? ' ' + ob.graduationYear : '')
+          : (user.email || 'Career Workspace');
+        document.getElementById('sidebar-avatar').textContent = initials;
+        document.getElementById('sidebar-name').textContent = fullName || 'Student Account';
+        document.getElementById('sidebar-meta').textContent = metaText;
+      }
+
+      const initUser = readJSON('careerpilot_user', {});
+      const initOb = readJSON('careerpilot_onboarding', {});
+      const initSettings = readJSON('careerpilot_settings', { reminders: true, includeEvidenceInPdf: true });
+
+      document.getElementById('set-name').value = initOb.name || initUser.name || '';
+      document.getElementById('set-email').value = initUser.email || '';
+      if (initOb.targetRole) document.getElementById('set-role').value = initOb.targetRole;
+      if (initOb.style) document.getElementById('set-style').value = initOb.style;
+      document.getElementById('set-reminders').checked = initSettings.reminders !== false;
+      document.getElementById('set-include-evidence').checked = initSettings.includeEvidenceInPdf !== false;
+      refreshSidebar();
+
+      function savePreferences() {
+        try {
+          const ob = readJSON('careerpilot_onboarding', {});
+          ob.targetRole = document.getElementById('set-role').value;
+          ob.style = document.getElementById('set-style').value;
+          localStorage.setItem('careerpilot_onboarding', JSON.stringify(ob));
+          localStorage.setItem('careerpilot_settings', JSON.stringify({
+            reminders: document.getElementById('set-reminders').checked,
+            includeEvidenceInPdf: document.getElementById('set-include-evidence').checked
+          }));
+        } catch (_) {}
+      }
+
+      document.getElementById('set-role').addEventListener('change', function () {
+        savePreferences();
+        showToast('Updated target career role.');
+      });
+      document.getElementById('set-style').addEventListener('change', function () {
+        savePreferences();
+        showToast('Updated learning style preference.');
+      });
+      document.getElementById('set-reminders').addEventListener('change', function () {
+        savePreferences();
+        showToast('Updated reminder preference.');
+      });
+      document.getElementById('set-include-evidence').addEventListener('change', function () {
+        savePreferences();
+        showToast('Updated report preference.');
+      });
+
+      document.getElementById('save-personal-btn').addEventListener('click', function () {
+        const newName = document.getElementById('set-name').value.trim();
+        try {
+          const user = readJSON('careerpilot_user', {});
+          user.name = newName;
+          localStorage.setItem('careerpilot_user', JSON.stringify(user));
+          const ob = readJSON('careerpilot_onboarding', {});
+          ob.name = newName;
+          localStorage.setItem('careerpilot_onboarding', JSON.stringify(ob));
+        } catch (_) {}
+        refreshSidebar();
+        showToast('Personal information saved.');
+      });
+
+      document.getElementById('send-reset-btn').addEventListener('click', function () {
+        const secErr = document.getElementById('security-error');
+        secErr.textContent = 'Password reset is currently unavailable. Please try again later.';
+        secErr.removeAttribute('hidden');
+      });
+
+      const emailModal = document.getElementById('email-modal');
+      const emailErr = document.getElementById('email-modal-err');
+      document.getElementById('open-email-modal').addEventListener('click', function () {
+        emailErr.setAttribute('hidden', '');
+        emailModal.removeAttribute('hidden');
+      });
+      document.getElementById('cancel-email-modal').addEventListener('click', function () { emailModal.setAttribute('hidden', ''); });
+      document.getElementById('email-backdrop').addEventListener('click', function () { emailModal.setAttribute('hidden', ''); });
+      document.getElementById('email-modal-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const newEmail = document.getElementById('new-email-input').value.trim();
+        const pw = document.getElementById('reauth-pw-input').value;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail) || pw.length < 6) {
+          emailErr.textContent = 'Enter a valid email and your current password (6+ characters).';
+          emailErr.removeAttribute('hidden');
+          return;
+        }
+        document.getElementById('set-email').value = newEmail;
+        try {
+          const user = readJSON('careerpilot_user', {});
+          user.email = newEmail;
+          localStorage.setItem('careerpilot_user', JSON.stringify(user));
+        } catch (_) {}
+        refreshSidebar();
+        emailModal.setAttribute('hidden', '');
+        showToast('Account email updated.');
+      });
+
+      const delModal = document.getElementById('delete-modal');
+      const delInput = document.getElementById('delete-confirm-input');
+      const delConfirm = document.getElementById('confirm-delete-btn');
+      document.getElementById('open-delete-modal').addEventListener('click', function () {
+        delInput.value = '';
+        delConfirm.disabled = true;
+        delModal.removeAttribute('hidden');
+      });
+      document.getElementById('cancel-delete-modal').addEventListener('click', function () { delModal.setAttribute('hidden', ''); });
+      document.getElementById('delete-backdrop').addEventListener('click', function () { delModal.setAttribute('hidden', ''); });
+      delInput.addEventListener('input', function () {
+        delConfirm.disabled = delInput.value.trim() !== 'DELETE';
+      });
+      delConfirm.addEventListener('click', function () {
+        delModal.setAttribute('hidden', '');
+        try {
+          ['careerpilot_user', 'careerpilot_onboarding', 'careerpilot_jds', 'careerpilot_projects', 'careerpilot_roadmap', 'careerpilot_skill_evidence', 'careerpilot_settings', 'careerpilot_rm_note_m1']
+            .forEach(function (k) { localStorage.removeItem(k); });
+        } catch (_) {}
+        window.location.href = '../public_landing_page/code.html';
+      });
+    })();
+  </script>
+
+
+</body></html>

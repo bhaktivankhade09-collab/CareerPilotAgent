@@ -1,0 +1,538 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | CAREERPILOT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397BFF',
+        'on-primary': '#080A0E',
+        'primary-container': '#002C71',
+        'on-primary-container': '#DAE2FF',
+        'secondary': '#75B7FF',
+        'on-secondary': '#080A0E',
+        'secondary-container': '#003258',
+        'on-secondary-container': '#D1E4FF',
+        'surface': '#080A0E',
+        'surface-container-low': '#10141C',
+        'surface-container': '#171D27',
+        'surface-container-high': '#1F2735',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#A4ADBA',
+        'outline': '#2C303D',
+        'outline-variant': '#1D222C',
+        'success': '#21C45D',
+        'on-success': '#080A0E',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F7BE1D',
+        'on-warning': '#080A0E',
+        'warning-container': '#3F2E00',
+        'on-warning-container': '#FFDF9A',
+        'error': '#FF5451',
+        'on-error': '#080A0E',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar (Desktop) -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 bg-surface-container-low border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <a href="../public_landing_page/code.html" class="flex items-center gap-gutter-sm">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2C303D" stroke-width="1.5"></rect>
+            <path d="M8 20L14 7L20 20L14 16.5L8 20Z" stroke="#397BFF" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg tracking-wider text-on-surface">CAREERPILOT</span>
+        </a>
+
+        <nav aria-label="Student workspace navigation" class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg border border-outline">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="../my_career_profile/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person</span>
+            <span>My Career Profile</span>
+          </a>
+          <a href="../job_description_analyzer/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+            <span>Job Description Analyzer</span>
+          </a>
+          <a href="../skill_gap_analysis/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">analytics</span>
+            <span>Skill Gap Analysis</span>
+          </a>
+          <a href="../personalized_learning_roadmap/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span>Learning Roadmap</span>
+          </a>
+          <a href="../projects_and_evidence/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_code</span>
+            <span>Projects &amp; Evidence</span>
+          </a>
+          <a href="../multi_company_comparison/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span>Company Comparison</span>
+          </a>
+          <a href="../pdf_report_preview/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+            <span>Reports</span>
+          </a>
+          <a href="../settings/code.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div id="sidebar-avatar" class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center font-headline text-label-lg shrink-0">CP</div>
+          <div class="min-w-0">
+            <p id="sidebar-name" class="font-body text-label-md text-on-surface truncate">Student Account</p>
+            <p id="sidebar-meta" class="font-body text-body-sm text-on-surface-variant truncate">Career Workspace</p>
+          </div>
+        </div>
+        <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant hover:text-on-surface hover:border-secondary font-body text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 border-b border-outline-variant bg-surface px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="drawer-toggle" type="button" aria-label="Open workspace menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Overview</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../job_description_analyzer/code.html" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Analyze Job Description</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Welcome Empty State -->
+      <main id="dashboard-empty" class="flex-1 p-gutter-lg md:p-gutter-xl max-w-[900px] w-full mx-auto flex flex-col items-center justify-center text-center gap-gutter-lg">
+        <div class="w-14 h-14 rounded-lg bg-surface-container border border-outline flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[28px]" aria-hidden="true">explore</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs max-w-md">
+          <h1 id="empty-welcome-heading" class="font-headline text-headline-md text-on-surface">Welcome to CareerPilot</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Start building your career path by choosing your target role and analyzing job descriptions.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <a href="../job_description_analyzer/code.html" class="px-gutter-lg py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">
+            Get Started
+          </a>
+          <a id="empty-profile-cta" href="../my_career_profile/code.html" class="px-gutter-lg py-3 rounded bg-surface-container border border-outline text-on-surface font-body text-label-lg hover:border-secondary">
+            Review Career Profile
+          </a>
+        </div>
+      </main>
+
+      <!-- Populated Dashboard -->
+      <main id="dashboard-content" hidden class="flex-1 p-gutter-lg md:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-xl">
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+          <div>
+            <h1 id="dash-greeting" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-1">Career Overview</h1>
+            <p id="dash-target-sub" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Target career: <strong id="dash-target-role" class="text-on-surface">Not selected</strong>
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../job_description_analyzer/code.html" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+              <span>Analyze Job Description</span>
+            </a>
+            <a href="../pdf_report_preview/code.html" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-surface-container border border-outline text-on-surface font-body text-label-lg hover:border-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+              <span>View Report</span>
+            </a>
+          </div>
+        </section>
+
+        <section aria-label="Career readiness summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md">
+          <article class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Preparation Status</span>
+            <span id="stat-prep-status" class="font-headline text-headline-md text-on-surface">Ready to Plan</span>
+            <span id="stat-prep-sub" class="font-body text-body-sm text-secondary">Profile active</span>
+          </article>
+          <article class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Roadmap Progress</span>
+            <span id="stat-rm-pct" class="font-mono text-headline-md text-on-surface tabular-nums">0%</span>
+            <span id="stat-rm-sub" class="font-body text-body-sm text-on-surface-variant">No roadmap generated yet</span>
+          </article>
+          <article class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">Analyzed Job Descriptions</span>
+            <span id="stat-jd-count" class="font-mono text-headline-md text-on-surface tabular-nums">0</span>
+            <span id="stat-jd-sub" class="font-body text-body-sm text-on-surface-variant">0 target companies</span>
+          </article>
+          <article class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface-variant">High-Priority Skill Gaps</span>
+            <span id="stat-gap-count" class="font-mono text-headline-md text-error tabular-nums">0</span>
+            <span id="stat-gap-sub" class="font-body text-body-sm text-on-surface-variant">No critical gaps detected</span>
+          </article>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-7 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Highest-Priority Skill Gaps</h2>
+              <a href="../skill_gap_analysis/code.html" class="font-body text-label-md text-secondary hover:underline">View full analysis</a>
+            </div>
+            <div id="dash-gaps-list" class="flex flex-col divide-y divide-outline-variant"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Upcoming Milestones</h2>
+              <a href="../personalized_learning_roadmap/code.html" class="font-body text-label-md text-secondary hover:underline">Open roadmap</a>
+            </div>
+            <div id="dash-milestones-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-6 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Recently Analyzed Job Descriptions</h2>
+              <a href="../job_description_analyzer/code.html" class="font-body text-label-md text-secondary hover:underline">Manage JDs</a>
+            </div>
+            <ul id="dash-jds-list" class="flex flex-col divide-y divide-outline-variant"></ul>
+          </div>
+
+          <div class="lg:col-span-6 bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Projects &amp; Evidence</h2>
+              <a href="../projects_and_evidence/code.html" class="font-body text-label-md text-secondary hover:underline">Manage projects</a>
+            </div>
+            <div id="dash-projects-card" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Overlay -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 lg:hidden flex">
+    <div id="drawer-backdrop" class="fixed inset-0 bg-surface/80"></div>
+    <div class="relative w-72 max-w-[85vw] bg-surface-container-low border-r border-outline min-h-[1024px] p-gutter-lg flex flex-col justify-between gap-gutter-lg z-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-label-lg text-on-surface">CAREERPILOT</span>
+          <button id="drawer-close" type="button" aria-label="Close menu" class="text-on-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col gap-1">
+          <a href="../student_dashboard/code.html" class="px-3 py-2.5 rounded bg-surface-container text-on-surface font-body text-label-lg">Overview</a>
+          <a href="../my_career_profile/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">My Career Profile</a>
+          <a href="../job_description_analyzer/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Job Description Analyzer</a>
+          <a href="../skill_gap_analysis/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Skill Gap Analysis</a>
+          <a href="../personalized_learning_roadmap/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Learning Roadmap</a>
+          <a href="../projects_and_evidence/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Projects &amp; Evidence</a>
+          <a href="../multi_company_comparison/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Company Comparison</a>
+          <a href="../pdf_report_preview/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Reports</a>
+          <a href="../settings/code.html" class="px-3 py-2.5 rounded text-on-surface-variant font-body text-label-lg">Settings</a>
+        </nav>
+      </div>
+      <a href="../sign_in/code.html" class="flex items-center gap-2 px-3 py-2 rounded border border-outline bg-surface-container text-on-surface-variant font-body text-label-md">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        <span>Sign Out</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('drawer-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const closeBtn = document.getElementById('drawer-close');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () { drawer.removeAttribute('hidden'); });
+        closeBtn.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+        backdrop.addEventListener('click', function () { drawer.setAttribute('hidden', ''); });
+      }
+
+      function readJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (_) {
+          return fallback;
+        }
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+
+      const user = readJSON('careerpilot_user', {});
+      const onboarding = readJSON('careerpilot_onboarding', {});
+      const jds = readJSON('careerpilot_jds', []);
+      const projects = readJSON('careerpilot_projects', []);
+      const roadmap = readJSON('careerpilot_roadmap', null);
+
+      const fullName = onboarding.name || user.name || '';
+      const firstName = fullName ? fullName.split(/\s+/)[0] : '';
+      const initials = fullName
+        ? fullName.split(/\s+/).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join('')
+        : 'CP';
+      const metaText = onboarding.branch
+        ? onboarding.branch + (onboarding.graduationYear ? ' ' + onboarding.graduationYear : '')
+        : (user.email || 'Career Workspace');
+
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('sidebar-name').textContent = fullName || 'Student Account';
+      document.getElementById('sidebar-meta').textContent = metaText;
+
+      const emptyEl = document.getElementById('dashboard-empty');
+      const contentEl = document.getElementById('dashboard-content');
+
+      if (!Array.isArray(jds) || jds.length === 0) {
+        emptyEl.removeAttribute('hidden');
+        contentEl.setAttribute('hidden', '');
+        document.getElementById('empty-welcome-heading').textContent = firstName
+          ? 'Welcome to CareerPilot, ' + firstName
+          : 'Welcome to CareerPilot';
+        if (!onboarding.targetRole) {
+          const cta = document.getElementById('empty-profile-cta');
+          cta.href = '../student_onboarding/code.html';
+          cta.textContent = 'Complete Your Profile';
+        }
+        return;
+      }
+
+      emptyEl.setAttribute('hidden', '');
+      contentEl.removeAttribute('hidden');
+
+      document.getElementById('dash-greeting').textContent = firstName ? 'Welcome back, ' + firstName : 'Career Overview';
+      const roleText = onboarding.targetRole || 'Not selected';
+      const planDetail = (onboarding.duration && onboarding.hoursPerDay)
+        ? ' (' + onboarding.duration + ', ' + onboarding.hoursPerDay + ')'
+        : '';
+      document.getElementById('dash-target-sub').innerHTML =
+        'Target career: <strong class="text-on-surface">' + esc(roleText) + '</strong>' + esc(planDetail);
+
+      const companiesCount = new Set(jds.map(function (j) { return (j.company || '').trim().toLowerCase(); }).filter(Boolean)).size;
+      document.getElementById('stat-jd-count').textContent = String(jds.length);
+      document.getElementById('stat-jd-sub').textContent = 'Across ' + companiesCount + (companiesCount === 1 ? ' target company' : ' target companies');
+
+      if (roadmap && Array.isArray(roadmap.tasks) && roadmap.tasks.length) {
+        const done = roadmap.tasks.filter(function (t) { return t.done; }).length;
+        const pct = Math.round((done / roadmap.tasks.length) * 100);
+        document.getElementById('stat-prep-status').textContent = done === roadmap.tasks.length ? 'Completed' : 'In Progress';
+        document.getElementById('stat-prep-sub').textContent = (roadmap.duration || 'Active') + ' plan';
+        document.getElementById('stat-rm-pct').textContent = pct + '%';
+        document.getElementById('stat-rm-sub').textContent = done + ' of ' + roadmap.tasks.length + ' tasks done';
+      }
+
+      // Compute skill gaps from saved JDs vs onboarding skills
+      const studentSkills = onboarding.skills || {};
+      const skillFreq = {};
+      jds.forEach(function (jd) {
+        (jd.mandatory || []).forEach(function (s) {
+          const key = s.label || s;
+          if (!skillFreq[key]) skillFreq[key] = { name: key, mandatoryCount: 0, count: 0 };
+          skillFreq[key].mandatoryCount++;
+          skillFreq[key].count++;
+        });
+        (jd.preferred || []).forEach(function (s) {
+          const key = s.label || s;
+          if (!skillFreq[key]) skillFreq[key] = { name: key, mandatoryCount: 0, count: 0 };
+          skillFreq[key].count++;
+        });
+      });
+
+      const levelOrder = { 'Not Learned': 0, 'Beginner': 1, 'Intermediate': 2, 'Advanced': 3 };
+      const gaps = Object.values(skillFreq).map(function (item) {
+        let current = 'Not Learned';
+        Object.keys(studentSkills).forEach(function (k) {
+          if (k.toLowerCase().includes(item.name.toLowerCase()) || item.name.toLowerCase().includes(k.toLowerCase())) {
+            current = studentSkills[k];
+          }
+        });
+        const expected = item.mandatoryCount > 0 ? 'Intermediate' : 'Beginner';
+        const delta = (levelOrder[expected] || 1) - (levelOrder[current] || 0);
+        const priority = delta >= 2 || (item.mandatoryCount > 0 && delta >= 1) ? 'High' : (delta > 0 ? 'Moderate' : 'Ready');
+        return {
+          name: item.name,
+          expected: expected,
+          current: current,
+          count: item.count,
+          priority: priority
+        };
+      }).filter(function (g) { return g.priority !== 'Ready'; })
+        .sort(function (a, b) {
+          if (a.priority !== b.priority) return a.priority === 'High' ? -1 : 1;
+          return b.count - a.count;
+        });
+
+      const highGaps = gaps.filter(function (g) { return g.priority === 'High'; });
+      document.getElementById('stat-gap-count').textContent = String(highGaps.length);
+      document.getElementById('stat-gap-sub').textContent = highGaps.length
+        ? highGaps.slice(0, 3).map(function (g) { return g.name; }).join(', ')
+        : 'All mandatory skills covered';
+
+      const gapsListEl = document.getElementById('dash-gaps-list');
+      if (!gaps.length) {
+        gapsListEl.innerHTML = '<p class="py-3 font-body text-body-sm text-on-surface-variant">Your logged skills match the requirements extracted from your saved job descriptions.</p>';
+      } else {
+        gapsListEl.innerHTML = gaps.slice(0, 3).map(function (g) {
+          const cls = g.priority === 'High' ? 'bg-error-container text-on-error-container' : 'bg-warning-container text-on-warning-container';
+          return (
+            '<div class="py-3 flex items-center justify-between gap-gutter-md">' +
+              '<div>' +
+                '<p class="font-title text-title-md text-on-surface">' + esc(g.name) + '</p>' +
+                '<p class="font-body text-body-sm text-on-surface-variant">Expected: ' + esc(g.expected) + ' | Current: ' + esc(g.current) + ' | Mentioned in ' + g.count + '/' + jds.length + ' JDs</p>' +
+              '</div>' +
+              '<span class="px-2.5 py-1 rounded ' + cls + ' font-label text-label-sm shrink-0">' + g.priority + ' Gap</span>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      const milestonesEl = document.getElementById('dash-milestones-list');
+      if (roadmap && Array.isArray(roadmap.tasks) && roadmap.tasks.length) {
+        const upcoming = roadmap.tasks.filter(function (t) { return !t.done; }).slice(0, 2);
+        if (upcoming.length) {
+          milestonesEl.innerHTML = upcoming.map(function (t) {
+            return (
+              '<div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant">' +
+                '<span class="font-mono text-mono-sm text-secondary block mb-1">' + esc(t.month || 'MILESTONE') + '</span>' +
+                '<p class="font-title text-title-md text-on-surface">' + esc(t.title) + '</p>' +
+              '</div>'
+            );
+          }).join('');
+        } else {
+          milestonesEl.innerHTML = '<p class="font-body text-body-sm text-success">All current roadmap milestones are completed.</p>';
+        }
+      } else {
+        milestonesEl.innerHTML =
+          '<div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">' +
+            '<p class="font-body text-body-sm text-on-surface-variant">Generate a personalized roadmap based on your target role and skill gaps.</p>' +
+            '<a href="../personalized_learning_roadmap/code.html" class="font-body text-label-md text-secondary hover:underline">Generate Roadmap</a>' +
+          '</div>';
+      }
+
+      const jdsListEl = document.getElementById('dash-jds-list');
+      jdsListEl.innerHTML = jds.slice(0, 3).map(function (jd) {
+        const mCount = (jd.mandatory || []).length;
+        const pCount = (jd.preferred || []).length;
+        return (
+          '<li class="py-3 flex items-center justify-between gap-2">' +
+            '<div>' +
+              '<p class="font-title text-title-md text-on-surface">' + esc(jd.title) + ' - ' + esc(jd.company) + '</p>' +
+              '<p class="font-body text-body-sm text-on-surface-variant">' + mCount + ' mandatory skills, ' + pCount + ' preferred skills</p>' +
+            '</div>' +
+            '<span class="font-mono text-mono-sm text-on-surface-variant shrink-0">' + esc(jd.dateLabel || 'Saved') + '</span>' +
+          '</li>'
+        );
+      }).join('');
+
+      const projCardEl = document.getElementById('dash-projects-card');
+      if (Array.isArray(projects) && projects.length) {
+        projCardEl.innerHTML = projects.slice(0, 2).map(function (p) {
+          return (
+            '<div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">' +
+              '<p class="font-title text-title-md text-on-surface">' + esc(p.title) + '</p>' +
+              '<p class="font-body text-body-sm text-on-surface-variant">' + esc(p.desc) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      } else {
+        projCardEl.innerHTML =
+          '<div class="p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">' +
+            '<p class="font-title text-title-md text-on-surface">No projects documented yet</p>' +
+            '<p class="font-body text-body-sm text-on-surface-variant">Add your projects to build practical evidence for your target role.</p>' +
+          '</div>';
+      }
+    })();
+  </script>
+
+
+</body></html>

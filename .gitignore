@@ -1,0 +1,61 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Firebase private credentials
+firebase-admin.json
+service-account.json
+*service-account*.json
+*-firebase-adminsdk-*.json
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Build files
+dist/
+build/
+
+# AI models
+.ollama/
+models/
+*.gguf
+*.safetensors
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Databases and backups
+*.sqlite
+*.sqlite3
+*.db
+backups/
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+
+# Additional local environments and dependencies
+**/.venv/
+**/venv/
+**/node_modules/
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx

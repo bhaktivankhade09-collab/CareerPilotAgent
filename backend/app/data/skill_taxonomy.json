@@ -1,0 +1,25 @@
+{
+  "Python":{"category":"programming_language","aliases":["python 3","core python","python programming"],"related":["NumPy","Pandas","Django","FastAPI"],"prerequisites":[],"description":"Python programming language"},
+  "JavaScript":{"category":"programming_language","aliases":["js","ecmascript"],"related":["TypeScript","React","Node.js"],"prerequisites":[],"description":"JavaScript programming language"},
+  "TypeScript":{"category":"programming_language","aliases":["ts"],"related":["JavaScript","React"],"prerequisites":["JavaScript"],"description":"Typed JavaScript"},
+  "Java":{"category":"programming_language","aliases":["java programming"],"related":["Spring"],"prerequisites":[],"description":"Java programming language"},
+  "SQL":{"category":"database_skill","aliases":["structured query language"],"related":["PostgreSQL","MySQL"],"prerequisites":[],"description":"Relational query language; does not imply database administration"},
+  "PostgreSQL":{"category":"database","aliases":["postgres","pgsql"],"related":["SQL"],"prerequisites":["SQL"],"description":"PostgreSQL database"},
+  "MySQL":{"category":"database","aliases":[],"related":["SQL"],"prerequisites":["SQL"],"description":"MySQL database"},
+  "React":{"category":"framework","aliases":["react.js","reactjs"],"related":["JavaScript","TypeScript"],"prerequisites":["JavaScript"],"description":"React UI library"},
+  "Node.js":{"category":"runtime","aliases":["nodejs","node"],"related":["JavaScript","Express"],"prerequisites":["JavaScript"],"description":"Node.js runtime"},
+  "FastAPI":{"category":"framework","aliases":[],"related":["Python"],"prerequisites":["Python"],"description":"Python API framework"},
+  "Django":{"category":"framework","aliases":["django rest framework"],"related":["Python"],"prerequisites":["Python"],"description":"Python web framework"},
+  "Machine Learning":{"category":"data_science","aliases":["ml"],"related":["Scikit-learn","Statistics","Python"],"prerequisites":["Python","Statistics"],"description":"Machine learning methods and practice"},
+  "Scikit-learn":{"category":"library","aliases":["sklearn","scikit learn"],"related":["Machine Learning","Python"],"prerequisites":["Python","Machine Learning"],"description":"Python machine learning library"},
+  "Pandas":{"category":"library","aliases":["pandas dataframes"],"related":["Python","NumPy"],"prerequisites":["Python"],"description":"Python data analysis library"},
+  "NumPy":{"category":"library","aliases":["numpy"],"related":["Python","Pandas"],"prerequisites":["Python"],"description":"Python numerical computing library"},
+  "AWS":{"category":"cloud","aliases":["amazon web services"],"related":["Cloud Computing"],"prerequisites":[],"description":"Amazon Web Services cloud platform"},
+  "Docker":{"category":"tool","aliases":["containerization"],"related":["Kubernetes"],"prerequisites":[],"description":"Container packaging platform"},
+  "Git":{"category":"tool","aliases":["git version control"],"related":["GitHub"],"prerequisites":[],"description":"Distributed version control"},
+  "Communication":{"category":"soft_skill","aliases":["verbal communication"],"related":[],"prerequisites":[],"description":"Communicating information clearly"},
+  "Statistics":{"category":"foundational_knowledge","aliases":["statistical analysis"],"related":["Machine Learning"],"prerequisites":[],"description":"Statistical reasoning and methods"}
+  ,"Linux":{"category":"operating_system","aliases":["linux administration"],"related":["Networking","Docker"],"prerequisites":[],"description":"Linux operating system and shell administration"}
+  ,"Networking":{"category":"infrastructure","aliases":["computer networking","tcp/ip"],"related":["AWS","Web Security"],"prerequisites":[],"description":"Network protocols, addressing, and traffic flow"}
+  ,"Web Security":{"category":"security","aliases":["web application security","application security"],"related":["Networking","AWS"],"prerequisites":["Networking"],"description":"Security principles for web applications"}
+}

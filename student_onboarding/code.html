@@ -1,0 +1,597 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Onboarding | CAREERPILOT</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#397BFF',
+        'on-primary': '#080A0E',
+        'primary-container': '#002C71',
+        'on-primary-container': '#DAE2FF',
+        'secondary': '#75B7FF',
+        'on-secondary': '#080A0E',
+        'secondary-container': '#003258',
+        'on-secondary-container': '#D1E4FF',
+        'surface': '#080A0E',
+        'surface-container-low': '#10141C',
+        'surface-container': '#171D27',
+        'surface-container-high': '#1F2735',
+        'on-surface': '#F5F7FA',
+        'on-surface-variant': '#A4ADBA',
+        'outline': '#2C303D',
+        'outline-variant': '#1D222C',
+        'success': '#21C45D',
+        'on-success': '#080A0E',
+        'success-container': '#003915',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F7BE1D',
+        'on-warning': '#080A0E',
+        'warning-container': '#3F2E00',
+        'on-warning-container': '#FFDF9A',
+        'error': '#FF5451',
+        'on-error': '#080A0E',
+        'error-container': '#68000A',
+        'on-error-container': '#FFDAD7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="border-b border-outline-variant bg-surface-container-low">
+      <div class="max-w-4xl mx-auto px-gutter-lg h-16 flex items-center justify-between">
+        <a href="../public_landing_page/code.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="24" height="24" rx="4" stroke="#2C303D" stroke-width="1.5"></rect>
+            <path d="M8 20L14 7L20 20L14 16.5L8 20Z" stroke="#397BFF" stroke-width="1.75" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="label-lg" class="font-headline text-label-lg tracking-wider text-on-surface">CAREERPILOT</span>
+        </a>
+        <div class="flex items-center gap-gutter-md">
+          <span id="save-indicator" class="font-mono text-mono-sm text-on-surface-variant hidden sm:inline">Auto-saved on continue</span>
+          <span id="step-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">STEP 1 OF 5</span>
+        </div>
+      </div>
+
+      <!-- Visual 5-Step Stepper -->
+      <div class="max-w-4xl mx-auto px-gutter-lg pb-gutter-md">
+        <nav aria-label="Onboarding steps" class="grid grid-cols-5 gap-gutter-xs">
+          <button type="button" data-nav-step="1" class="step-pill text-left p-2 rounded bg-surface-container border border-primary text-on-surface transition-colors">
+            <span class="block font-mono text-mono-sm text-secondary">01</span>
+            <span class="hidden sm:block font-label text-label-sm truncate">Personal Info</span>
+          </button>
+          <button type="button" data-nav-step="2" class="step-pill text-left p-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant transition-colors">
+            <span class="block font-mono text-mono-sm">02</span>
+            <span class="hidden sm:block font-label text-label-sm truncate">Target Role</span>
+          </button>
+          <button type="button" data-nav-step="3" class="step-pill text-left p-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant transition-colors">
+            <span class="block font-mono text-mono-sm">03</span>
+            <span class="hidden sm:block font-label text-label-sm truncate">Current Skills</span>
+          </button>
+          <button type="button" data-nav-step="4" class="step-pill text-left p-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant transition-colors">
+            <span class="block font-mono text-mono-sm">04</span>
+            <span class="hidden sm:block font-label text-label-sm truncate">Timeline</span>
+          </button>
+          <button type="button" data-nav-step="5" class="step-pill text-left p-2 rounded bg-surface-container border border-outline-variant text-on-surface-variant transition-colors">
+            <span class="block font-mono text-mono-sm">05</span>
+            <span class="hidden sm:block font-label text-label-sm truncate">Preferences</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-gutter-lg py-10 md:py-12 flex flex-col gap-gutter-xl">
+      <div id="onboarding-error" hidden role="alert" class="p-gutter-md rounded bg-error-container border border-error text-on-error-container font-body text-body-sm"></div>
+
+      <!-- Step 1: Personal Information -->
+      <section data-step="1" class="flex flex-col gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-gutter-xs">Personal Information</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tell us about your academic background so we can calibrate your graduation timeline.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md bg-surface-container border border-outline rounded-lg p-gutter-lg">
+          <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+            <span class="font-label text-label-md text-on-surface">Full name <span class="text-error" aria-hidden="true">*</span></span>
+            <input id="ob-name" type="text" placeholder="Enter your full name" required class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+            <span class="font-label text-label-md text-on-surface">College or University <span class="text-error" aria-hidden="true">*</span></span>
+            <input id="ob-university" type="text" placeholder="e.g., National Institute of Technology" required class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Engineering branch <span class="text-error" aria-hidden="true">*</span></span>
+            <input id="ob-branch" type="text" placeholder="e.g., Computer Science &amp; Engineering" required class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Graduation year</span>
+            <select id="ob-grad-year" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="2026">2026</option>
+              <option value="2027" selected>2027</option>
+              <option value="2028">2028</option>
+              <option value="2029">2029</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 2: Target Career Role (Accessible Radio Group) -->
+      <section data-step="2" hidden class="flex flex-col gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-gutter-xs">Target Career Role</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Choose the primary engineering role you are preparing for. Step 3 will adapt its skill list to your selection.</p>
+        </div>
+        <fieldset class="flex flex-col gap-gutter-sm">
+          <legend class="sr-only">Target career role</legend>
+          <div id="role-grid" role="radiogroup" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <!-- Populated by script for accessible radio semantics -->
+          </div>
+        </fieldset>
+        <div id="custom-role-wrap" hidden>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Specify custom career role <span class="text-error" aria-hidden="true">*</span></span>
+            <input id="custom-role-input" type="text" placeholder="e.g., Robotics Perception Engineer" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 3: Current Skill Level (Role-Dependent) -->
+      <section data-step="3" hidden class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-gutter-xs">Current Skill Level</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Rate your current proficiency for <strong id="skills-role-label" class="text-on-surface">AI/ML Engineer</strong>.
+            </p>
+          </div>
+          <span class="font-mono text-mono-sm text-secondary">Role-calibrated list</span>
+        </div>
+        <div id="role-skills-list" class="bg-surface-container border border-outline rounded-lg p-gutter-lg flex flex-col divide-y divide-outline-variant">
+          <!-- Populated dynamically based on Step 2 selection -->
+        </div>
+      </section>
+
+      <!-- Step 4: Career Timeline -->
+      <section data-step="4" hidden class="flex flex-col gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-gutter-xs">Career Timeline</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Set your preparation horizon and daily study capacity so your roadmap pacing stays realistic.</p>
+        </div>
+        <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Preparation duration <span class="text-error" aria-hidden="true">*</span></span>
+            <select id="ob-duration" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="3 months">3 months</option>
+              <option value="6 months" selected>6 months</option>
+              <option value="9 months">9 months</option>
+              <option value="12 months">12 months</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Available study hours per day <span class="text-error" aria-hidden="true">*</span></span>
+            <select id="ob-hours" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="1 hour / day">1 hour / day</option>
+              <option value="2 hours / day" selected>2 hours / day</option>
+              <option value="3 hours / day">3 hours / day</option>
+              <option value="4+ hours / day">4+ hours / day</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs sm:col-span-2">
+            <span class="font-label text-label-md text-on-surface">GitHub profile URL (optional)</span>
+            <input id="ob-github" type="url" placeholder="https://github.com/username" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          </label>
+        </div>
+      </section>
+
+      <!-- Step 5: Learning Preferences & Confirmation -->
+      <section data-step="5" hidden class="flex flex-col gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-gutter-xs">Learning Preferences &amp; Confirmation</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Choose how you learn best and review your profile setup before opening your dashboard.</p>
+        </div>
+        <div class="bg-surface-container border border-outline rounded-lg p-gutter-lg grid grid-cols-1 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Preferred learning style</span>
+            <select id="ob-style" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface">
+              <option value="Project-first with targeted documentation" selected>Project-first with targeted documentation</option>
+              <option value="Structured courses and guided exercises">Structured courses and guided exercises</option>
+              <option value="Balanced theory and implementation">Balanced theory and implementation</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Target companies or industries</span>
+            <input id="ob-companies" type="text" placeholder="e.g., Cloud infrastructure, Applied AI labs, FinTech" class="rounded bg-surface-container-low border border-outline px-gutter-md py-3 text-body-md text-on-surface placeholder:text-on-surface-variant">
+          </label>
+
+          <div class="mt-gutter-xs p-gutter-md rounded bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-secondary uppercase">Setup Summary</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm text-body-sm">
+              <div><span class="text-on-surface-variant">Student:</span> <strong id="sum-name" class="text-on-surface">—</strong></div>
+              <div><span class="text-on-surface-variant">Target Role:</span> <strong id="sum-role" class="text-on-surface">AI/ML Engineer</strong></div>
+              <div><span class="text-on-surface-variant">Timeline:</span> <strong id="sum-timeline" class="text-on-surface">6 months, 2 hours / day</strong></div>
+              <div><span class="text-on-surface-variant">Skills Logged:</span> <strong id="sum-skills" class="text-on-surface">5 skills</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navigation Controls -->
+      <div class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+        <button id="prev-step" type="button" hidden class="px-gutter-lg py-3 rounded bg-surface-container border border-outline text-on-surface font-body text-label-lg hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          Back
+        </button>
+        <div class="ml-auto flex items-center gap-gutter-sm">
+          <button id="next-step" type="button" class="px-gutter-lg py-3 rounded bg-primary text-on-primary font-body text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            Continue
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const TARGET_ROLES = [
+        'AI/ML Engineer',
+        'Data Analyst',
+        'Data Scientist',
+        'Generative AI Engineer',
+        'Python Developer',
+        'Full Stack Developer',
+        'Software Engineer',
+        'Cloud Engineer',
+        'Cybersecurity Engineer',
+        'Custom'
+      ];
+
+      const ROLE_SKILLS_MAP = {
+        'AI/ML Engineer': [
+          { name: 'Python', def: 'Intermediate' },
+          { name: 'SQL & Relational Databases', def: 'Beginner' },
+          { name: 'PyTorch / Deep Learning', def: 'Beginner' },
+          { name: 'Docker & Containerization', def: 'Not Learned' },
+          { name: 'Technical Communication', def: 'Intermediate' }
+        ],
+        'Data Analyst': [
+          { name: 'SQL (Window Functions & CTEs)', def: 'Beginner' },
+          { name: 'Python (Pandas & NumPy)', def: 'Intermediate' },
+          { name: 'Data Visualization (Tableau / Power BI)', def: 'Beginner' },
+          { name: 'Statistics & A/B Testing', def: 'Beginner' },
+          { name: 'Stakeholder Communication', def: 'Intermediate' }
+        ],
+        'Data Scientist': [
+          { name: 'Python & Scikit-learn', def: 'Intermediate' },
+          { name: 'SQL & Data Modeling', def: 'Beginner' },
+          { name: 'Statistical Modeling & Inference', def: 'Beginner' },
+          { name: 'Experimentation & Feature Engineering', def: 'Not Learned' },
+          { name: 'Technical Storytelling', def: 'Intermediate' }
+        ],
+        'Generative AI Engineer': [
+          { name: 'Python & FastAPI', def: 'Intermediate' },
+          { name: 'LLM Prompting & Evaluation', def: 'Beginner' },
+          { name: 'RAG & Vector Databases', def: 'Not Learned' },
+          { name: 'PyTorch / Transformers', def: 'Beginner' },
+          { name: 'System Design & Latency Tuning', def: 'Not Learned' }
+        ],
+        'Python Developer': [
+          { name: 'Python Core & Asyncio', def: 'Intermediate' },
+          { name: 'FastAPI / Django REST', def: 'Beginner' },
+          { name: 'PostgreSQL & ORM', def: 'Beginner' },
+          { name: 'Pytest & CI/CD', def: 'Not Learned' },
+          { name: 'Git & Code Review', def: 'Intermediate' }
+        ],
+        'Full Stack Developer': [
+          { name: 'TypeScript & React', def: 'Intermediate' },
+          { name: 'Node.js / REST APIs', def: 'Beginner' },
+          { name: 'PostgreSQL / SQL', def: 'Beginner' },
+          { name: 'HTML5, CSS & Accessibility', def: 'Intermediate' },
+          { name: 'Git & Deployment Workflows', def: 'Beginner' }
+        ],
+        'Software Engineer': [
+          { name: 'Data Structures & Algorithms', def: 'Intermediate' },
+          { name: 'Object-Oriented Design', def: 'Intermediate' },
+          { name: 'SQL & Distributed Storage', def: 'Beginner' },
+          { name: 'Automated Testing', def: 'Beginner' },
+          { name: 'System Design Fundamentals', def: 'Not Learned' }
+        ],
+        'Cloud Engineer': [
+          { name: 'Linux & Networking', def: 'Beginner' },
+          { name: 'AWS / GCP Core Services', def: 'Beginner' },
+          { name: 'Docker & Kubernetes', def: 'Not Learned' },
+          { name: 'Terraform / Infrastructure as Code', def: 'Not Learned' },
+          { name: 'CI/CD Pipelines', def: 'Beginner' }
+        ],
+        'Cybersecurity Engineer': [
+          { name: 'Networking & TCP/IP', def: 'Intermediate' },
+          { name: 'Linux & Shell Scripting', def: 'Beginner' },
+          { name: 'Web Application Security (OWASP)', def: 'Beginner' },
+          { name: 'IAM & Cloud Security', def: 'Not Learned' },
+          { name: 'Incident Triage & Logging', def: 'Not Learned' }
+        ],
+        'Custom': [
+          { name: 'Core Programming Language', def: 'Intermediate' },
+          { name: 'Databases & Data Modeling', def: 'Beginner' },
+          { name: 'System Architecture & Tooling', def: 'Beginner' },
+          { name: 'Testing & Debugging', def: 'Beginner' },
+          { name: 'Technical Communication', def: 'Intermediate' }
+        ]
+      };
+
+      const state = {
+        current: 1,
+        maxReached: 1,
+        role: 'AI/ML Engineer',
+        customRole: '',
+        skills: {}
+      };
+
+      const sections = document.querySelectorAll('section[data-step]');
+      const counter = document.getElementById('step-counter');
+      const prevBtn = document.getElementById('prev-step');
+      const nextBtn = document.getElementById('next-step');
+      const errorBox = document.getElementById('onboarding-error');
+      const saveIndicator = document.getElementById('save-indicator');
+      const roleGrid = document.getElementById('role-grid');
+      const customWrap = document.getElementById('custom-role-wrap');
+      const customInput = document.getElementById('custom-role-input');
+      const skillsContainer = document.getElementById('role-skills-list');
+      const skillsRoleLabel = document.getElementById('skills-role-label');
+
+      function renderRoles() {
+        roleGrid.innerHTML = TARGET_ROLES.map(function (role) {
+          const checked = state.role === role;
+          const label = role === 'Custom' ? 'Custom Career Role' : role;
+          return (
+            '<label class="flex items-center gap-gutter-sm p-gutter-md rounded-lg cursor-pointer transition-colors ' +
+            (checked ? 'bg-surface-container border-2 border-primary text-on-surface' : 'bg-surface-container-low border border-outline text-on-surface-variant hover:border-secondary') + '">' +
+            '<input type="radio" name="target-role" value="' + role + '" ' + (checked ? 'checked' : '') + ' class="bg-surface-container-low border-outline text-primary focus:ring-primary">' +
+            '<span class="font-title text-title-md">' + label + '</span>' +
+            '</label>'
+          );
+        }).join('');
+
+        roleGrid.querySelectorAll('input[name="target-role"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            state.role = radio.value;
+            if (state.role === 'Custom') customWrap.removeAttribute('hidden');
+            else customWrap.setAttribute('hidden', '');
+            renderRoles();
+            renderSkillsForRole();
+          });
+        });
+      }
+
+      function renderSkillsForRole() {
+        const displayRole = state.role === 'Custom' ? (customInput.value.trim() || 'Custom Career Role') : state.role;
+        skillsRoleLabel.textContent = displayRole;
+        const list = ROLE_SKILLS_MAP[state.role] || ROLE_SKILLS_MAP['Custom'];
+        const levels = ['Not Learned', 'Beginner', 'Intermediate', 'Advanced'];
+
+        skillsContainer.innerHTML = list.map(function (skill, idx) {
+          const savedVal = state.skills[skill.name] || skill.def;
+          state.skills[skill.name] = savedVal;
+          const optionsHtml = levels.map(function (lvl) {
+            return '<option value="' + lvl + '" ' + (savedVal === lvl ? 'selected' : '') + '>' + lvl + '</option>';
+          }).join('');
+          return (
+            '<div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center py-gutter-md ' + (idx === 0 ? 'pt-0' : '') + (idx === list.length - 1 ? ' pb-0' : '') + '">' +
+            '<label for="skill-select-' + idx + '" class="sm:col-span-5 font-title text-title-md text-on-surface">' + skill.name + '</label>' +
+            '<select id="skill-select-' + idx + '" data-skill-name="' + skill.name + '" class="skill-level-select sm:col-span-7 rounded bg-surface-container-low border border-outline px-3 py-2 text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">' +
+            optionsHtml +
+            '</select></div>'
+          );
+        }).join('');
+
+        skillsContainer.querySelectorAll('.skill-level-select').forEach(function (sel) {
+          sel.addEventListener('change', function () {
+            state.skills[sel.dataset.skillName] = sel.value;
+          });
+        });
+      }
+
+      function updateSummary() {
+        const displayRole = state.role === 'Custom' ? (customInput.value.trim() || 'Custom Career Role') : state.role;
+        document.getElementById('sum-name').textContent = document.getElementById('ob-name').value.trim() || 'Student';
+        document.getElementById('sum-role').textContent = displayRole;
+        document.getElementById('sum-timeline').textContent =
+          document.getElementById('ob-duration').value + ', ' + document.getElementById('ob-hours').value;
+        const list = ROLE_SKILLS_MAP[state.role] || ROLE_SKILLS_MAP['Custom'];
+        document.getElementById('sum-skills').textContent = list.length + ' skills assessed';
+      }
+
+      function validateStep(step) {
+        errorBox.setAttribute('hidden', '');
+        if (step === 1) {
+          const name = document.getElementById('ob-name').value.trim();
+          const uni = document.getElementById('ob-university').value.trim();
+          const branch = document.getElementById('ob-branch').value.trim();
+          if (!name || !uni || !branch) {
+            errorBox.textContent = 'Please enter your full name, university, and engineering branch to continue.';
+            errorBox.removeAttribute('hidden');
+            return false;
+          }
+        }
+        if (step === 2 && state.role === 'Custom' && !customInput.value.trim()) {
+          errorBox.textContent = 'Please specify your custom career role before continuing.';
+          errorBox.removeAttribute('hidden');
+          return false;
+        }
+        return true;
+      }
+
+      function persistProgress() {
+        try {
+          const payload = {
+            name: document.getElementById('ob-name').value.trim(),
+            university: document.getElementById('ob-university').value.trim(),
+            branch: document.getElementById('ob-branch').value.trim(),
+            graduationYear: document.getElementById('ob-grad-year').value,
+            targetRole: state.role === 'Custom' ? customInput.value.trim() : state.role,
+            duration: document.getElementById('ob-duration').value,
+            hoursPerDay: document.getElementById('ob-hours').value,
+            github: document.getElementById('ob-github').value.trim(),
+            companies: document.getElementById('ob-companies').value.trim(),
+            style: document.getElementById('ob-style').value,
+            skills: state.skills
+          };
+          localStorage.setItem('careerpilot_onboarding', JSON.stringify(payload));
+          const existingUser = JSON.parse(localStorage.getItem('careerpilot_user') || '{}');
+          localStorage.setItem('careerpilot_user', JSON.stringify({
+            name: payload.name || existingUser.name || '',
+            email: existingUser.email || ''
+          }));
+          saveIndicator.textContent = 'Saved at ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } catch (_) {}
+      }
+
+      function updateUI() {
+        sections.forEach(function (sec) {
+          if (Number(sec.dataset.step) === state.current) sec.removeAttribute('hidden');
+          else sec.setAttribute('hidden', '');
+        });
+        counter.textContent = 'STEP ' + state.current + ' OF 5';
+        document.querySelectorAll('.step-pill').forEach(function (pill) {
+          const s = Number(pill.dataset.navStep);
+          const isCurrent = s === state.current;
+          const isDone = s < state.current;
+          pill.className = 'step-pill text-left p-2 rounded bg-surface-container transition-colors ' +
+            (isCurrent ? 'border border-primary text-on-surface' : isDone ? 'border border-outline text-on-surface' : 'border border-outline-variant text-on-surface-variant');
+        });
+        if (state.current === 1) prevBtn.setAttribute('hidden', '');
+        else prevBtn.removeAttribute('hidden');
+        nextBtn.textContent = state.current === 5 ? 'Finish & Open Dashboard' : 'Continue';
+        if (state.current === 3) renderSkillsForRole();
+        if (state.current === 5) updateSummary();
+      }
+
+      prevBtn.addEventListener('click', function () {
+        errorBox.setAttribute('hidden', '');
+        if (state.current > 1) {
+          state.current--;
+          updateUI();
+        }
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (!validateStep(state.current)) return;
+        persistProgress();
+        if (state.current < 5) {
+          state.current++;
+          state.maxReached = Math.max(state.maxReached, state.current);
+          updateUI();
+        } else {
+          window.location.href = '../student_dashboard/code.html';
+        }
+      });
+
+      document.querySelectorAll('.step-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          const target = Number(pill.dataset.navStep);
+          if (target <= state.maxReached || validateStep(state.current)) {
+            state.current = target;
+            updateUI();
+          }
+        });
+      });
+
+      try {
+        const savedUser = JSON.parse(localStorage.getItem('careerpilot_user') || '{}');
+        const savedOb = JSON.parse(localStorage.getItem('careerpilot_onboarding') || '{}');
+        if (savedOb.name || savedUser.name) document.getElementById('ob-name').value = savedOb.name || savedUser.name;
+        if (savedOb.university) document.getElementById('ob-university').value = savedOb.university;
+        if (savedOb.branch) document.getElementById('ob-branch').value = savedOb.branch;
+        if (savedOb.graduationYear) document.getElementById('ob-grad-year').value = savedOb.graduationYear;
+        if (savedOb.duration) document.getElementById('ob-duration').value = savedOb.duration;
+        if (savedOb.hoursPerDay) document.getElementById('ob-hours').value = savedOb.hoursPerDay;
+        if (savedOb.github) document.getElementById('ob-github').value = savedOb.github;
+        if (savedOb.companies) document.getElementById('ob-companies').value = savedOb.companies;
+        if (savedOb.style) document.getElementById('ob-style').value = savedOb.style;
+        if (savedOb.targetRole) {
+          if (TARGET_ROLES.includes(savedOb.targetRole)) {
+            state.role = savedOb.targetRole;
+          } else {
+            state.role = 'Custom';
+            customInput.value = savedOb.targetRole;
+            customWrap.removeAttribute('hidden');
+          }
+        }
+        if (savedOb.skills && typeof savedOb.skills === 'object') state.skills = savedOb.skills;
+      } catch (_) {}
+
+      renderRoles();
+      renderSkillsForRole();
+      updateUI();
+    })();
+  </script>
+
+
+</body></html>
