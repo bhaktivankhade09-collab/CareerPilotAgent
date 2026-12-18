@@ -4,8 +4,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_env: str = "development"
-    ollama_base_url: str = "http://127.0.0.1:11434"
-    ollama_model: str = "qwen2.5:3b-instruct"
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-3.5-flash-lite"
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     semantic_threshold: float = 0.55
     spacy_model: str = "en_core_web_sm"

@@ -1,6 +1,6 @@
 # CareerPilot — Codebase Audit & Production Implementation Plan
 
-> Historical audit included in the supplied archive. It predates the React/Firebase files present in that archive and recommends Gemini. Current implementation decisions follow the user-provided Hybrid AI specification, which selects local Ollama and prohibits paid generative AI APIs.
+> Historical audit included in the supplied archive. It predates the current React/Firebase implementation. For current architecture and setup, refer to `README.md`, `SETUP_GUIDE.md`, and `DEVELOPMENT_STATUS.md`.
 
 **Audit Date:** 2026-12-13  
 **Workspace:** `f:\projects\carrerplot\stitch_careerpilot_ai_platform`  

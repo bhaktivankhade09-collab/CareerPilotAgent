@@ -15,7 +15,7 @@ class InterviewQuestionSet(BaseModel):
 
 
 def question_output_schema(category: str) -> dict:
-    """Ollama grammar-constrained output schema for the selected category."""
+    """JSON schema for questions in the selected category."""
     return {
         "type": "object",
         "additionalProperties": False,
@@ -26,10 +26,8 @@ def question_output_schema(category: str) -> dict:
                 "minItems": 3,
                 "maxItems": 5,
                 "items": {
-                    "type": "object",
-                    "additionalProperties": False,
-                    "required": ["question", "category"],
-                    "properties": {
+                    "type": "object", "additionalProperties": False,
+                    "required": ["question", "category"], "properties": {
                         "question": {"type": "string"},
                         "category": {"type": "string", "enum": [category]},
                     },
@@ -66,7 +64,7 @@ class InterviewEvaluation(BaseModel):
 
 
 def evaluation_output_schema() -> dict:
-    """Constrain Ollama to the exact structured rubric consumed by the UI."""
+    """Constrain generated feedback to the rubric consumed by the UI."""
     score = {"type": "integer", "minimum": 1, "maximum": 5}
     feedback_list = {"type": "array", "maxItems": 3, "items": {"type": "string", "minLength": 1, "maxLength": 300}}
     rubric_fields = [
@@ -116,9 +114,8 @@ def parse_question_set(text: str, expected_category: str) -> list[dict]:
     target_category = _CATEGORY_ALIASES.get(expected_category.lower(), expected_category.lower())
     if not isinstance(parsed, list):
         raise ValueError("The model response must contain a list of questions.")
-    # Small local models sometimes use display labels such as "Technical" or
-    # "Behavioral" despite the JSON constraint. Normalize known labels before
-    # schema validation; unknown categories remain invalid.
+    # Normalize common display labels before schema validation; unknown
+    # categories remain invalid.
     normalized = []
     for item in parsed:
         if isinstance(item, dict) and isinstance(item.get("category"), str):

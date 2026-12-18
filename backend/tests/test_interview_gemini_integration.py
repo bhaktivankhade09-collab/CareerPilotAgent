@@ -1,6 +1,6 @@
-"""Opt-in live tests; requires Ollama and the configured model to be running."""
+"""Opt-in live API test; set RUN_GEMINI_INTEGRATION=1 after owner approval."""
 
-import httpx
+import os
 import pytest
 from fastapi.testclient import TestClient
 
@@ -10,17 +10,14 @@ from app.main import app
 
 
 @pytest.mark.integration
-def test_real_ollama_interview_practice_flow():
+def test_real_gemini_interview_practice_flow():
+    if os.getenv("RUN_GEMINI_INTEGRATION") != "1":
+        pytest.skip("Set RUN_GEMINI_INTEGRATION=1 only after approving live Gemini API requests.")
     settings = get_settings()
-    try:
-        health = httpx.get(f"{settings.ollama_base_url.rstrip('/')}/api/tags", timeout=5).json()
-    except httpx.HTTPError as exc:
-        pytest.skip(f"Ollama is not reachable: {exc}")
-    installed = {item.get("name") for item in health.get("models", [])}
-    if settings.ollama_model not in installed:
-        pytest.skip(f"Configured model {settings.ollama_model!r} is not installed in Ollama.")
+    if not settings.gemini_api_key.strip():
+        pytest.skip("Set GEMINI_API_KEY before running the live Gemini integration test.")
 
-    app.dependency_overrides[require_student] = lambda: {"uid": "ollama-interview-integration", "email": ""}
+    app.dependency_overrides[require_student] = lambda: {"uid": "gemini-interview-integration", "email": ""}
     try:
         with TestClient(app) as client:
             question_sets = {}
@@ -41,7 +38,7 @@ def test_real_ollama_interview_practice_flow():
 
             answer_response = client.post("/api/interview/evaluate", json={
                 "question": question_sets["technical"][0]["question"],
-                "answer": "I would validate the request at the API boundary, return a clear 4xx response for invalid data, and add tests for valid and invalid cases.",
+                "answer": "I would validate data at the API boundary, return a clear client error for invalid input, and test valid and invalid cases.",
             })
             assert answer_response.status_code == 200, answer_response.text
             feedback = answer_response.json()["evaluation"]
